@@ -8,3 +8,9 @@
 | 🏗️ **训练框架 Infra 解析** | 框架源码 · 分布式训练 · 资源调度 · 训练与推理协同 |
 | ⚡ **大模型推理** | 推理引擎 · KV Cache · 请求调度 · 性能优化 |
 | 🧩 **大模型基础** | Transformer · 注意力机制 · 预训练 · 后训练 |
+
+## 📝 技术笔记
+
+**[SWE-bench · 修好一个网址，要过几道测试？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench/swe-bench.html)
+
+从 Django 的 `slugify()` 出发，看看 93,139 个 PR 怎样筛成 2,294 道题，以及为什么 16 项测试通过了 15 项，补丁仍然得 0 分。
