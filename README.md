@@ -14,3 +14,7 @@
 **[SWE-bench · 修好一个网址，要过几道测试？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench/swe-bench.html)
 
 从 Django 的 `slugify()` 出发，看看 93,139 个 PR 怎样筛成 2,294 道题，以及为什么 16 项测试通过了 15 项，补丁仍然得 0 分。
+
+**[SWE-bench Verified · 和原版有什么区别？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Verified/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Verified/swe-bench-verified.html)
+
+从 Pylint 的一个函数名出发，看看 1,699 道候选题怎样选出 500 道，以及为什么三个人审过的题，仍可能把正确的补丁判成 0 分。
