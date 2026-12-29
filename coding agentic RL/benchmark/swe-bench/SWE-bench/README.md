@@ -1,6 +1,6 @@
 # SWE-bench · 修好一个网址，要过几道测试？
 
-[**下载交互版 HTML**](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench/swe-bench.html) · [HTML 源码](./swe-bench.html) · [论文 PDF](./SWE-bench.pdf) · [原版数据集](https://huggingface.co/datasets/princeton-nlp/SWE-bench)
+[**下载交互版 HTML**](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench/swe-bench.html) · [HTML 源码](./swe-bench.html) · [论文 PDF](./SWE-bench.pdf) · [🏆 Full 排行榜](#swe-bench-full-排行榜) · [原版数据集](https://huggingface.co/datasets/princeton-nlp/SWE-bench)
 
 SWE-bench 给模型一份修复前的代码仓库和一段问题描述，要求它提交代码补丁。评测器运行测试，判断补丁有没有解决问题、有没有破坏原有功能。
 
@@ -125,6 +125,51 @@ SWE-bench 给模型一份修复前的代码仓库和一段问题描述，要求�
 | 修好网址，原有功能也正常 | 1 / 1 | 15 / 15 | **1** |
 
 SWE-bench 按题统计解决率。**% Resolved = 完全解决的题数 ÷ 评测总题数 × 100%**。例如，如果原版 2,294 道题中有 1,147 道完全解决，解决率就是 50%。
+
+### SWE-bench Full 排行榜
+
+**原版 2,294 题** · [官方 Full 榜](https://www.swebench.com/#test) · [榜单数据快照](https://github.com/SWE-bench/swe-bench.github.io/blob/3e09d1e57cdad5ac3aa2ff55bd38786d2e08ce4e/data/leaderboards.json) · [逐题结果](https://github.com/SWE-bench/experiments/tree/main/evaluation/test)
+
+2026-12-29 核对时，Full 榜共收录 24 条提交，最近一条日期为 **2025-12-19**。下表按官方解决率降序排列，不含 Verified、Lite 或 Pro。不同提交的 Agent、工具和尝试次数可能不同，分数反映整套系统的表现。
+
+**文中的 Django 题有多难？** 前 10 名中有 9 个系统解决了它，全部 24 条提交中有 14 条解决。表中「本题」一栏的 ✓ 表示 `django__django-12983` 出现在该次提交的 `resolved` 列表中，— 表示未列入。
+
+| 排名 | Agent / 方法 | 基础模型 | 解决率 | 本题 | 提交日期 |
+| ---: | :--- | :--- | ---: | :---: | :--- |
+| 1 | [Sonar Foundation Agent](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20251219_sonar-foundation-agent_claude-opus-4-5) | Claude Opus 4.5 | **52.62%** | ✓ | 2025-12-19 |
+| 2 | [Salesforce SAGE（bash-only）](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20251027_salesforce_SAGE) | Claude Sonnet 4.5 + GPT-5 | **44.25%** | ✓ | 2025-10-27 |
+| 3 | [Atlassian Rovo Dev](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20250605_atlassian-rovo-dev) | 未披露 | **41.98%** | ✓ | 2025-06-05 |
+| 4 | [Amazon Q Developer Agent v20250405-dev](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20250522_amazon-q-developer-agent-20250405-dev) | 未披露 | **37.10%** | ✓ | 2025-05-22 |
+| 5 | [SWE-agent 1.0](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20250227_sweagent-claude-3-7-20250219) | Claude 3.7 Sonnet | **33.83%** | ✓ | 2025-02-27 |
+| 6 | [Amazon Q Developer Agent v20241202-dev](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20250131_amazon-q-developer-agent-20241202-dev) | 未披露 | **29.99%** | — | 2025-01-31 |
+| 7 | [OpenHands + CodeAct v2.1](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022) | Claude 3.5 Sonnet (20241022) | **29.38%** | ✓ | 2024-11-03 |
+| 8 | [AutoCodeRover v2.0](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022) | Claude 3.5 Sonnet (20241022) | **24.89%** | ✓ | 2024-11-21 |
+| 9 | [Honeycomb](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240820_honeycomb) | 未披露 | **22.06%** | ✓ | 2024-08-20 |
+| 10 | [Amazon Q Developer Agent v20240719-dev](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240721_amazon-q-developer-agent-20240719-dev) | 未披露 | **19.75%** | ✓ | 2024-07-21 |
+
+<details>
+<summary>展开查看其余 14 条提交</summary>
+
+| 排名 | Agent / 方法 | 基础模型 | 解决率 | 本题 | 提交日期 |
+| ---: | :--- | :--- | ---: | :---: | :--- |
+| 11 | [Factory Code Droid](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240617_factory_code_droid) | 未披露 | **19.27%** | — | 2024-06-17 |
+| 12 | [AutoCodeRover v20240620](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240628_autocoderover-v20240620) | GPT-4o | **18.83%** | ✓ | 2024-06-28 |
+| 13 | [SWE-agent](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240620_sweagent_claude3.5sonnet) | Claude 3.5 Sonnet | **18.13%** | — | 2024-06-20 |
+| 14 | [AppMap Navie](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240615_appmap-navie_gpt4o) | GPT-4o | **14.60%** | ✓ | 2024-06-15 |
+| 15 | [Amazon Q Developer Agent v20240430-dev](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240509_amazon-q-developer-agent-20240430-dev) | 未披露 | **13.82%** | ✓ | 2024-05-09 |
+| 16 | [SWE-agent](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240402_sweagent_gpt4) | GPT-4 (1106) | **12.47%** | ✓ | 2024-04-02 |
+| 17 | [SWE-agent](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240728_sweagent_gpt4o) | GPT-4o | **11.99%** | ✓ | 2024-07-28 |
+| 18 | [SWE-agent](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240402_sweagent_claude3opus) | Claude 3 Opus | **10.51%** | — | 2024-04-02 |
+| 19 | [RAG baseline](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240402_rag_claude3opus) | Claude 3 Opus | **3.79%** | — | 2024-04-02 |
+| 20 | [RAG baseline](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20231010_rag_claude2) | Claude 2 | **1.96%** | — | 2023-10-10 |
+| 21 | [RAG baseline](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20240402_rag_gpt4) | GPT-4 (1106) | **1.31%** | — | 2024-04-02 |
+| 22 | [RAG baseline](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20231010_rag_swellama13b) | SWE-Llama 13B | **0.70%** | — | 2023-10-10 |
+| 22 | [RAG baseline](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20231010_rag_swellama7b) | SWE-Llama 7B | **0.70%** | — | 2023-10-10 |
+| 24 | [RAG baseline](https://github.com/SWE-bench/experiments/tree/main/evaluation/test/20231010_rag_gpt35) | GPT-3.5 | **0.17%** | — | 2023-10-10 |
+
+第 18 名的[原始结果](https://github.com/SWE-bench/experiments/blob/main/evaluation/test/20240402_sweagent_claude3opus/results/results.json)中，`resolved` 有 241 条记录，去重后为 213 个题号。表中保留官网公布的 10.51%，本题一栏只检查题号是否出现。
+
+</details>
 
 ## 05　相同的 0 分，训练时该怎么看？
 
