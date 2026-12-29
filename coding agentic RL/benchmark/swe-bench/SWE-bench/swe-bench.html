@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SWE-bench 解析｜修好一个网址，要过几道测试？ · Learn2LLM</title><style>
+#home h1,#home h2,#home h3{font-family:inherit}#home{min-width:0;text-align:left}#home pre{white-space:pre}#home button{cursor:pointer}#home svg.art{height:auto}#home header{display:block}#home .hero p{margin-top:17px}#home details>summary{list-style:none}#home .seg button{white-space:nowrap}#home button{font-family:inherit}#home .testgroup output{font-variant-numeric:tabular-nums}
+
+:root{--bg:#fcfbf8;--paper:#fff;--ink:#202035;--body:#404154;--quiet:#686b80;--rule:#dedee6;--wash:#f4f3f1;--v:#6744cb;--lilac:#eee9ff;--green:#076b5a;--mint:#d9f3eb;--red:#b53623;--rose:#fee6de;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root.night{color-scheme:dark;--bg:#191924;--paper:#21212f;--ink:#f7f6ff;--body:#d6d7e7;--quiet:#b0b1c9;--rule:#404054;--wash:#2c2c3e;--v:#bca6ff;--lilac:#3e3459;--green:#74e4c1;--mint:#1b413b;--red:#ffab94;--rose:#4c2e2e}
+*{box-sizing:border-box}html{scroll-padding-top:85px;scroll-behavior:smooth}body{margin:0;padding:0}#home{background:var(--bg);color:var(--body);font:16px/1.9 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--v);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,summary{color:inherit;cursor:pointer;font:inherit}button{border:none;padding:0;background:transparent}:focus-visible{outline:3px solid var(--v);outline-offset:3px}b,strong,h1,h2,h3{color:var(--ink)}p{margin:0 0 16px}h1,h2,h3,figure{margin:0}.wrap{width:min(90%,1100px);margin:auto}code,.mono,.num,.eyebrow{font-family:var(--mono)}code{background:var(--wash);font-size:.87em;padding:.12em .3em;border-radius:4px;color:var(--ink)}
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule);background:var(--bg)}.bar,.brand,.right,.meta,.cap,.seg,footer{display:flex;align-items:center}.bar{height:64px;gap:19px}.brand{gap:10px;font-size:18px;letter-spacing:-.7px;font-weight:750;color:var(--ink)}.brand:hover{text-decoration:none}.track{color:var(--quiet);font:13px var(--mono);border-left:1px solid var(--rule);padding:2px 0 2px 19px}.right{margin-left:auto;gap:22px;font-size:13px}.right a{color:var(--body)}#theme{height:32px;width:32px;font-size:20px;line-height:1;border-radius:50%;border:1px solid var(--rule)}#theme:hover{background:var(--lilac)}#progress{position:absolute;bottom:-1px;height:2px;background:var(--v)}.menu{display:none}
+.hero{display:grid;grid-template-columns:1.33fr 1fr;gap:12px;align-items:center;padding:48px 0 42px;border-bottom:1px solid var(--rule)}.art{display:block;width:100%;max-width:448px;justify-self:end}.eyebrow,.num{color:var(--v);font-size:12px;font-weight:650;letter-spacing:1.5px}.eyebrow:before,.num:after{content:"";display:inline-block;vertical-align:middle;width:26px;height:2px;background:var(--v);margin:0 12px 3px 0}.num:after{margin:0 0 3px 12px;height:1px}h1{font-size:clamp(54px,7.25vw,90px);font-weight:760;line-height:1.08;letter-spacing:-.068em;margin:15px 0}h1 span{color:var(--v)}.hero h2{font-size:clamp(21px,2.2vw,29px);line-height:1.4;letter-spacing:-.04em}.hero p{max-width:528px;margin:17px 0 19px;line-height:1.8}.meta{gap:12px;font-size:13px;color:var(--quiet);flex-wrap:wrap}.meta i{width:3px;height:3px;border-radius:50%;background:currentColor}
+.layout{display:grid;grid-template-columns:190px minmax(0,780px);gap:clamp(40px,6vw,96px);padding:44px 0 0}aside{position:sticky;top:101px;align-self:start}.tocTitle{font-size:13px;font-weight:bold;letter-spacing:1px;margin-bottom:15px;color:var(--ink)}nav a{display:flex;align-items:center;gap:12px;color:var(--quiet);padding:7px 0 7px 13px;font-size:14px;border-left:2px solid var(--rule)}nav i{font:12px var(--mono)}nav .on,nav a:hover{color:var(--v);border-color:var(--v);text-decoration:none}nav .on{font-weight:650}.paper{display:block;margin:23px 0 0 14px;font-size:13px;color:var(--quiet)}
+main{min-width:0}section{padding-bottom:40px}section+section{border-top:1px solid var(--rule);padding-top:40px}main h2{font-size:clamp(23px,2.5vw,31px);letter-spacing:-.04em;line-height:1.42;margin:6px 0 16px}h3{font-size:20px;letter-spacing:-.025em;margin:26px 0 10px;line-height:1.52}.small,figcaption{font-size:13px;color:var(--quiet);line-height:1.75}.box,.flow{border:1px solid var(--rule);background:var(--paper);border-radius:15px;overflow:hidden;margin:20px 0}.cap{justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 20px;font-size:14px;border-bottom:1px solid var(--rule)}.seg{gap:4px;padding:4px;background:var(--wash);border-radius:9px}.seg button{font-size:13px;line-height:1.6;font-weight:550;padding:5px 12px;border-radius:6px;color:var(--quiet)}.seg button[aria-pressed=true]{background:var(--paper);color:var(--v);box-shadow:0 1px 3px #15153020}.seg button:hover{color:var(--v)}
+.demo{display:grid;align-items:center;grid-template-columns:1fr 1.1fr;gap:28px;padding:24px 32px}.matrix{display:grid;grid-template-columns:repeat(5,38px);grid-auto-rows:34px;gap:5px;justify-content:center}.matrix span{display:grid;place-items:center;font:13px var(--mono);border-radius:5px;color:var(--quiet)}.matrix .zero{background:var(--wash)}.matrix .one{background:var(--lilac);color:var(--v);font-weight:700}.matrix .wrong{background:var(--rose);color:var(--red);box-shadow:inset 0 0 0 1.5px currentColor;font-weight:bold}.matrix .fixed{background:var(--mint);color:var(--green);box-shadow:inset 0 0 0 1.5px currentColor}.demo p{font-size:15px;margin:5px 0;line-height:1.8}.demo figcaption{text-align:center;margin-top:11px}#expr{font:600 18px var(--mono);margin:0 0 13px;color:var(--ink)}.codebox{border-radius:11px;margin:16px 0;overflow:hidden;background:#232337;color:#f3f1ff}.codehead{font:12px/1.6 var(--mono);padding:10px 16px;color:#c3c1d9;border-bottom:1px solid #ffffff20}.codehead a{color:#daceff}pre{margin:0;padding:13px 0;overflow:auto;font:14px/1.9 var(--mono)}pre span{display:block;padding:1px 16px;min-width:max-content}.minus{background:#ef806421;color:#ffb29b}.plus{background:#5ae6b51a;color:#8df0cb}
+details{font-size:14px;border:1px solid var(--rule);border-radius:10px;padding:0 16px;margin:17px 0 0}summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;padding:12px 0;color:var(--ink);list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:20px var(--mono);color:var(--v)}details[open] summary:after{content:"−"}.note{border-left:3px solid var(--v);padding:2px 0 2px 16px;margin:20px 0;font-size:15px}.note strong{color:var(--v)}.flow{display:grid;grid-template-columns:repeat(3,1fr)}.flow div{padding:20px 19px;position:relative}.flow div+div{border-left:1px solid var(--rule)}.flow div+div:before{content:"→";width:22px;font:18px/1.3 var(--mono);background:var(--paper);position:absolute;top:27px;left:-11px;text-align:center;color:var(--v)}.flow b{font:650 29px/1.22 var(--mono);letter-spacing:-1px}.flow div:last-child b{color:var(--v)}.flow strong,.flow span{display:block}.flow strong{font-size:15px;margin-top:6px}.flow span{font-size:13px;line-height:1.65;color:var(--quiet)}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.68}th,td{padding:12px 15px;vertical-align:top}th{background:var(--wash);color:var(--ink)}td{border-top:1px solid var(--rule)}td code{background:none;padding:0;color:var(--v);font-size:13px}.pass{color:var(--green)}.fail{color:var(--red)}.bars{margin:8px 0 16px}.bars div{display:grid;grid-template-columns:115px 1fr 36px;gap:12px;align-items:center;font:12px/2.15 var(--mono)}.bars i{display:block;height:7px;border-radius:5px;background:var(--v)}.bars span{text-align:right}
+.rail{list-style:none;padding:0;margin:24px 0;counter-reset:r}.rail li{font-size:15px;position:relative;counter-increment:r;padding:0 0 19px 43px}.rail li:before{content:counter(r);position:absolute;top:1px;left:0;width:28px;text-align:center;border-radius:50%;color:var(--v);background:var(--lilac);font:650 13px/28px var(--mono)}.rail li:not(:last-child):after{content:"";position:absolute;width:1px;left:13px;top:32px;bottom:3px;background:var(--rule)}.rail strong{display:block;font-size:16px}.rail li:last-child{padding-bottom:0}.names{font:12px/1.85 var(--mono);list-style:none;margin:6px 0 18px;padding:0;color:var(--quiet)}
+.lab{padding:20px 23px}.testgroup{display:grid;gap:10px;grid-template-columns:155px 1fr 58px;margin:18px 0;align-items:center;font:600 14px var(--mono);color:var(--ink)}output{text-align:right}.dots{display:flex;flex-wrap:wrap;gap:5px}.dots button{width:26px;height:26px;border-radius:6px;color:var(--green);background:var(--mint);font-size:15px}.dots [aria-pressed=false]{color:var(--red);background:var(--rose)}.dots button:hover{box-shadow:inset 0 0 0 1.5px currentColor}#testStatus{font-size:12px;line-height:1.65;color:var(--quiet);margin:1px 0 10px}.verdict{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--lilac);border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.7}.verdict b{font:650 17px var(--mono);color:var(--v)}.verdict.ok{background:var(--mint)}.verdict.ok b{color:var(--green)}.formula{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0;padding:17px 8px;background:var(--wash);border-radius:10px;color:var(--ink);font-size:15px}.fraction{display:grid;text-align:center;font-size:14px}.fraction span:first-child{border-bottom:1px solid var(--quiet)}.refs{list-style:none;padding:0;font-size:14px}.refs li{display:grid;grid-template-columns:35px 1fr;padding:7px 0;align-items:baseline}.refs em,footer{font-size:13px;font-style:normal;color:var(--quiet)}.refs small{font:12px var(--mono);color:var(--quiet)}footer{border-top:1px solid var(--rule);padding:20px 0 30px;justify-content:space-between}
+@media(max-width:1050px){.layout{grid-template-columns:165px minmax(0,1fr);gap:34px}nav a{padding-left:8px;gap:8px;font-size:13px}.demo{padding:20px;gap:18px}.testgroup{grid-template-columns:130px 1fr 55px}.dots button{width:24px;height:24px}.lab{padding:16px}}
+@media(max-width:880px){.wrap{width:min(91%,748px)}.layout{display:block;padding-top:32px}aside{display:none}aside.show{display:block;position:fixed;inset:64px 0 auto 0;padding:17px 6vw 25px;background:var(--bg);box-shadow:0 18px 24px #15152918;z-index:9;max-height:75vh;overflow:auto}.tocTitle,.paper{display:none}.menu{display:block}.hero{grid-template-columns:1.6fr 1fr;padding:34px 0}.hero p{font-size:15px}.right{gap:16px}}
+@media(max-width:640px){#home{font-size:15.5px}.wrap{width:90%}.hero{display:block;padding:32px 0 25px}.art,.track,.right>a{display:none}.bar{height:55px}.brand{font-size:16px}.brand svg{width:26px}aside.show{top:55px}.eyebrow{font-size:11px}h1{font-size:clamp(45px,12vw,66px);margin:13px 0 10px}.hero h2{font-size:clamp(19px,5vw,24px)}.hero p{font-size:14px;margin:13px 0}.meta{gap:7px;font-size:12px}.demo{grid-template-columns:1fr;gap:19px}.matrix{grid-auto-rows:30px}.cap{padding:12px 14px}.seg{width:100%;gap:2px}.seg button{flex:auto;font-size:12px;padding:6px 2px}.demo p{margin-bottom:0}.flow{display:block}.flow div{display:grid;grid-template-columns:94px 1fr;align-items:center;padding:15px}.flow div+div{border-left:0;border-top:1px solid var(--rule)}.flow div+div:before{display:none}.flow b{grid-row:1/3;font-size:24px}.flow strong{margin:0}.testgroup{grid-template-columns:1fr 58px;gap:8px}.dots{grid-row:2;grid-column:1/3;gap:6px}.dots button{width:31px;height:31px}.verdict{grid-template-columns:1fr;gap:8px;padding:13px}.codehead{font-size:11px}pre{font-size:12px}pre span{padding-inline:10px}.note{font-size:14px}.formula{gap:7px;font-size:13px}.fraction{font-size:12px}.rail li{padding-left:36px}th,td{padding:10px 8px;font-size:13px}td code{font-size:11.5px}td:first-child{width:37%}.refs li{grid-template-columns:27px 1fr}section{padding-bottom:28px}section+section{padding-top:28px}.bars div{grid-template-columns:93px 1fr 30px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,aside,.art,.seg,footer{display:none!important}.layout,.wrap,.hero{display:block;width:100%;padding:12px 0}h1{font-size:44px}#home{font-size:11pt;line-height:1.6}.box,.flow,.codebox,.note{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media (pointer:coarse){.dots button{width:44px;height:44px}.seg button,.menu{min-height:44px}}@media (max-width:380px){.bar{gap:8px}.demo{padding:16px 10px}.lab{padding:13px}.formula{flex-wrap:wrap}.seg{flex-wrap:wrap}.seg button{padding:6px 4px}}.brand svg{aspect-ratio:1}.matrix span{font-variant-numeric:tabular-nums}#data th:first-child{width:30%}#score .testgroup output{white-space:nowrap}#score .testgroup{font-size:13px}#score .dots button{flex-shrink:0}.sourceLine{font-size:13px;line-height:1.9;color:var(--quiet);margin-top:-3px}.sourceLine a{display:inline-block;max-width:100%}.pairStep{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:16px 20px;font-size:15px;line-height:1.8}.pairStep+.pairStep{border-top:1px solid var(--rule)}.pairStep>span{font:600 13px/2 var(--mono);color:var(--v)}.pairStep p{margin:4px 0 0}.validation .cap{background:var(--wash)}#data .box th:first-child{width:26%}#data .box th:nth-child(2):not(:last-child),#data .box th:nth-child(3){width:15%}#data details+h3{margin-top:32px}#data .sourceLine+h3{margin-top:32px}#data .box td{vertical-align:middle}#data .box td:first-child code{overflow-wrap:anywhere}#data .box tbody tr:has(td:nth-child(4)) td:nth-child(2),#data .box tbody tr:has(td:nth-child(4)) td:nth-child(3){white-space:nowrap}@media(max-width:560px){.pairStep{display:block;padding:14px}.pairStep>span{display:block}.pairStep strong{font-size:14px}#data .box th:first-child{width:32%}#data .box th:nth-child(2):not(:last-child),#data .box th:nth-child(3){width:14%}#data .box th,#data .box td{padding:9px 5px;font-size:12px}#data .box td code{font-size:11px}#data .box .cap{gap:5px}.sourceLine{font-size:12px}.sourceLine a{display:block}}@media print{.sourceLine{break-before:avoid}}.slugdemo{padding:19px 22px 20px}.slugdemo label{display:block;font-size:13px;font-weight:600;color:var(--quiet)}#slugText{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--rule);padding:12px 13px;border-radius:8px;color:var(--ink);background:var(--bg);font:16px/1.45 var(--mono);margin:5px 0 4px}#scope{margin-bottom:14px;font-size:12px}.slugrow{display:grid;grid-template-columns:70px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--rule);align-items:baseline;font-size:14px}.slugrow>div{font:16px/1.55 var(--mono);overflow-wrap:anywhere}.prefix{color:var(--quiet)}#after{color:var(--green)}#explain{background:var(--lilac);color:var(--ink);padding:10px 14px;border-radius:8px;font-size:14px;margin-top:7px}.checks code{white-space:pre-wrap;overflow-wrap:anywhere}.checks td{vertical-align:middle}.checks tr>td:first-child{width:52%}.checks tr>td:not(:first-child),.checks th:not(:first-child){text-align:center}.checks .fail,.checks .pass{white-space:nowrap}.checks{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:10px 0 16px}#score .testgroup{grid-template-columns:128px minmax(0,1fr) 60px}#score .dots{gap:4px}#score .dots button{width:25px;height:27px}#home #case .codebox pre span{font-size:13px}@media(max-width:640px){.slugdemo{padding:14px}.slugrow{grid-template-columns:55px minmax(0,1fr)}.slugrow>div{font-size:14px}#score .testgroup{grid-template-columns:1fr 60px}#score .dots button{width:30px;height:32px}.checks td,.checks th{padding:8px 4px;font-size:12px}.checks td code{font-size:11px}#home #case .codebox pre span{font-size:11.5px}}@media(pointer:coarse){#score .dots button{width:44px;height:44px}}</style></head><body><div id="home" lang="zh-CN">
+<noscript><p class="wrap">当前预览为静态模式。用浏览器打开 HTML 并启用 JavaScript，即可修改标题和切换测试结果。</p><style>.seg,.menu,#theme,#testStatus{display:none!important}</style></noscript><header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 32 32" width="30" aria-hidden="true"><rect width="32" height="32" fill="#6c4cdc" rx="9"/><path d="M7 10l9 5 9-5M7 16l9 5 9-5M7 22l9 5 9-5" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M7 10l9-5 9 5-9 5z" fill="#e3d9ff"/></svg>Learn2LLM</a><span class="track">Coding Agentic RL</span><div class="right"><a href="#refs">文献与源码 ↗</a><button class="menu" aria-expanded="false" aria-controls="toc">目录</button><button id="theme" aria-label="切换深浅主题" title="切换深浅主题">◐</button></div></div><div id="progress"></div></header>
+<div class="wrap">
+<div class="hero"><div>
+<div class="eyebrow">BENCHMARK NOTES　 /　 01</div>
+<h1>SWE-bench<span>.</span></h1>
+<h2>修好一个网址，要过几道测试？</h2>
+<p>从 Django 的一个字符串处理问题出发，看 SWE-bench 如何把真实需求变成编程题，再用测试给模型提交的补丁打分。</p>
+<div class="meta"><a href="#data">跳到数据筛选 ↓</a> <i></i> ICLR 2024 <i></i> 12 个 Python 项目 <i></i> 原版 2,294 道题</div>
+</div>
+<svg class="art" viewBox="0 0 430 322" aria-hidden="true">
+<defs>
+<pattern id="dot" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#9289b1" opacity=".35"/></pattern>
+<linearGradient id="ground" x2="1" y2="1"><stop stop-color="#9b81ff"/><stop offset="1" stop-color="#5b3bbc"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+<g id="plate"><rect x="0" width="235" height="169" rx="13" stroke-linejoin="round" stroke-width="1.6"/></g>
+</defs>
+<rect width="430" height="322" fill="url(#dot)"/>
+<path d="M44 180L230 282 397 211 193 108Z" filter="url(#shadow)" opacity=".25" fill="#604ab6"/>
+<g stroke="#8a78cb" fill="none" stroke-dasharray="4 4"><path d="M40 126v82m362-81v67M212 30v250"/></g>
+<g transform="matrix(.886 .46 -.886 .46 191 97)" stroke="#473197"><use href="#plate" y="12" fill="#472b9e"/><use href="#plate" fill="url(#ground)"/><path d="M15 147h205" stroke="#c3b1ff" stroke-width="4"/></g>
+<g transform="matrix(.886 .46 -.886 .46 191 61)" stroke="#5841a3"><use href="#plate" y="10" fill="#9982dd"/><use href="#plate" fill="#d5c7ff"/><g stroke="#7956d7" stroke-width="3" fill="none"><rect x="16" y="134" width="15" height="15" rx="3"/><path d="M19 140l5 5 6-10M42 142h77m13 0h41"/></g></g>
+<g transform="matrix(.886 .46 -.886 .46 191 22)" stroke="#473477"><use href="#plate" y="8" fill="#c1b3eb"/><use href="#plate" fill="#fffeff"/><path d="M0 30h235" fill="none" stroke="#d8d2f1"/><g stroke="none"><circle cx="17" cy="15" r="4" fill="#fa8666"/><circle cx="30" cy="15" r="4" fill="#ffd17e"/><circle cx="43" cy="15" r="4" fill="#48b89a"/><rect x="14" y="67" width="206" height="31" rx="5" fill="#ffe6de"/><rect x="14" y="101" width="206" height="31" rx="5" fill="#d7f6ea"/><g font-family="monospace" font-size="18" font-weight="bold"><text x="22" y="89" fill="#b54735">−  ___hello-world-</text><text x="22" y="123" fill="#06735a">+  hello-world</text></g></g>
+<path d="M19 47h59m12 0h43m-99 100h83m13 0h39" stroke="#afa5d4" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(359 81)"><circle cx="1" cy="4" r="24" fill="#1b6553"/><circle r="24" fill="#66e0b6" stroke="#154c43" stroke-width="1.6"/><path d="M-10 0l7 7L11-7" stroke="#154c43" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M78 50v16m-8-8h16M338 255v14m-7-7h14" stroke="#896be8" stroke-width="2.5" stroke-linecap="round"/>
+</svg></div>
+<div class="layout">
+<aside id="toc"><div class="tocTitle">本篇目录</div><nav>
+<a class="on" href="#case"><i>01</i>清理网址里的符号</a>
+<a href="#data"><i>02</i>从 PR 到测试题</a>
+<a href="#eval"><i>03</i>补丁如何被评测</a>
+<a href="#score"><i>04</i>动手给补丁打分</a>
+<a href="#rl"><i>05</i>从评测到 RL</a>
+<a href="#refs"><i>↗</i>文献与源码</a></nav>
+<a class="paper" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3">阅读原论文 ↗</a></aside>
+<main>
+<section id="case">
+<div class="num">01　/　CASE STUDY</div>
+<h2>文章标题变成网址，多出来的符号怎么办？</h2>
+<p>写博客时，Django 的 <code>slugify()</code> 可以把标题 <code>Hello World</code> 变成适合放在网址里的 <code>hello-world</code>。有人在 <a target="_blank" rel="noopener noreferrer" href="https://code.djangoproject.com/ticket/28694">工单 #28694</a> 里提到，如果标题两端有下划线或短横线，也请清理掉。</p>
+<div class="box"><div class="cap"><b>试着换一个标题</b><div class="seg" id="modes" role="group" aria-label="选择标题示例"><button aria-pressed="true">原始问题</button><button aria-pressed="false">普通标题</button><button aria-pressed="false">中间有下划线</button></div></div>
+<div class="slugdemo">
+<label for="slugText">文章标题</label><input id="slugText" maxlength="72" autocomplete="off" spellcheck="false" value="___This is a test ---" aria-describedby="scope">
+<div class="small" id="scope">可直接输入英文、数字和标点。演示仅模拟 ASCII 输入。</div>
+<div aria-live="polite"><div class="slugrow"><span>修复前</span><div><span class="prefix">/blog/</span><b id="before">___this-is-a-test-</b></div></div>
+<div class="slugrow"><span>修复后</span><div><span class="prefix">/blog/</span><b id="after">this-is-a-test</b></div></div>
+<div id="explain">两端多余的符号消失了，单词之间的短横线保留下来。</div></div></div></div>
+<p>规则很简单。<strong>只去掉两端的 <code>-</code> 和 <code>_</code>，保留中间的分隔符。</strong> 如果一口气删掉所有下划线，<code>hello_world</code> 就会变成 <code>helloworld</code>，反而引入新问题。</p>
+<div class="codebox"><div class="codehead"><a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/pull/12983/files">PR #12983 ↗</a>　 django/utils/text.py</div><pre><span class="minus">- value = re.sub(r'[^\w\s-]', '', value.lower()).strip()</span><span class="minus">- return re.sub(r'[-\s]+', '-', value)</span><span class="plus">+ value = re.sub(r'[^\w\s-]', '', value.lower())</span><span class="plus">+ return re.sub(r'[-\s]+', '-', value).strip('-_')</span></pre></div>
+<p>旧代码先用 <code>.strip()</code> 去掉两端的空白，再把连续的空格和短横线合并成一条短横线。修复后，开发者把清理步骤移到最后，用 <code>.strip('-_')</code> 去掉两端的短横线和下划线。</p>
+<div class="note"><strong>为什么要最后再清理？</strong>　试试 <code>_ -hello _-</code>。提前清理会在空格处停下来，之后空格又会变成短横线。先把空格转为短横线，再清理两端，就只剩 <code>hello</code> 了。</div>
+<p>在这道 SWE-bench 任务中，模型拿到问题描述和修复前的仓库，需要自己找到函数并提交补丁。至于模型的写法和开发者是否一样，评测器并不逐行比对。它会运行测试，检查改动有没有解决问题。</p>
+</section>
+<section id="data">
+<div class="num">02　/　DATASET</div>
+<h2>93,139 个 PR，怎样筛出 2,294 道题？</h2>
+<p>开发者在同一个 PR 里提交了修复和测试。怎样确认这些测试真能发现网址两端多余的符号？最直接的办法是<strong>先把新测试放回旧代码上运行，再加入修复，重跑同一批测试。</strong> 如果两次测试全都通过，就没有证据说明这批测试能识别这个 Bug。</p>
+<div class="flow">
+<div><b>93,139</b><strong>① 抓取 PR</strong><span>从 12 个 Python 仓库收集合并请求（PR）。</span></div>
+<div><b>11,407</b><strong>② 按属性筛选</strong><span>检查合并状态、关联的 Issue 和测试文件，转换成候选题。</span></div>
+<div><b>2,294</b><strong>③ 运行验证</strong><span>安装项目，实际跑两遍测试，再逐条核对日志。</span></div>
+</div>
+<p class="sourceLine">原文对照　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=2">§2.1 · 图 2，p.2 ↗</a>　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=20">附录 A.3 · 表 10，p.20 ↗</a></p>
+<p>以 Django 为例，研究者抓到 16,914 个 PR，转成 2,880 道候选题，最终保留 850 道。表 10 给出了各阶段数量，没有逐项统计淘汰原因。不能把验证阶段少掉的 2,030 道题都算成安装失败。</p>
+<h3>第一步，选仓库，保留修复前的起点</h3>
+<p>作者从 2023 年 8 月 PyPI 下载量前 5,000 的包中取前 100 个，查找对应的 GitHub 仓库，并核查许可证是否允许自由使用软件。论文最终统计了 12 个 Python 仓库。研究者通过 GitHub API 抓取 PR，记录仓库名和 <code>base_commit</code>，之后就能从仓库镜像检出每道题修复前的代码。</p>
+<p class="sourceLine">原文对照　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=16">附录 A.1 · Pull request scraping，p.16 ↗</a>　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=18">A.2 · Codebase，p.18 ↗</a></p>
+<h3>第二步，只看 PR，先问三个问题</h3>
+<ol class="rail">
+<li><strong>改动合入了吗？</strong>只保留状态为 <code>Merged</code> 的 PR。被关闭但没有合入的提案，在这里就会被筛掉。</li>
+<li><strong>它解决了哪个 Issue？</strong>把 PR 的标题、正文和提交信息拼起来，去掉 Markdown 注释，查找带有关闭关键词的 Issue 编号，例如 <code>fixes #24</code>。至少要能关联到本仓库的一条 Issue。只写「参考 #24」不足以说明它解决了这条 Issue。</li>
+<li><strong>它也改了测试吗？</strong>检查改动的文件路径是否含有 <code>test</code>、<code>testing</code> 等关键词。命中说明它可能补了测试。哪怕只改了测试文件里的注释，也可能通过这道初筛，所以还得实际执行。</li>
+</ol>
+<p>接着按文件路径拆开 PR。以 <a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/pull/12983/files">#12983</a> 为例，<code>tests/utils_tests/test_text.py</code> 新增的 7 组输入和预期输出归入测试补丁 <code>test_patch</code>。<code>django/utils/text.py</code> 对 <code>slugify()</code> 的改动归入参考补丁 <code>patch</code>。这样就能先把测试放回旧代码，看看它们能否暴露问题。</p>
+<p class="sourceLine">原文对照　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=16">A.1 · 候选条件，p.16 ↗</a>　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=17">A.2 · 图 7 与表 9，p.17 ↗</a>　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=18">A.2 · Issue 匹配和补丁拆分，p.18 ↗</a></p>
+<h3 id="validation">第三步，怎样证明这个环境能跑？</h3>
+<p>旧版代码可能根本装不上今天的依赖。作者按<strong>仓库和发布版本</strong>把题目分组，查看每个版本中最新一道候选题的源码、README 和 CONTRIBUTING，人工确定 Python 版本、依赖和安装命令，创建对应的 Conda 环境。同一组题共用一套环境配置，<strong>每道题仍要检出自己的代码并实际安装</strong>。</p>
+<div class="box validation"><div class="cap"><b>一次验证跑两遍测试</b><span class="small">附录 A.3 · 步骤 (a)–(f)</span></div>
+<div class="pairStep"><span>(a)–(b)</span><div><strong>还原并安装旧代码 C</strong><p>清理上一题的文件改动，检出这道题的 <code>base_commit</code>，在对应环境中执行安装命令。此时两个补丁都没打。</p></div></div>
+<div class="pairStep"><span>(c)–(d)</span><div><strong>第一次　C + 测试补丁 T</strong><p>只加入 PR 的测试改动。用仓库的测试工具（如 pytest 或 tox）运行 T 涉及的测试文件，保存修复前日志 <code>log_pre</code>。这些文件里的原有用例也会执行。</p></div></div>
+<div class="pairStep"><span>(e)–(f)</span><div><strong>第二次　C + T + 参考修复 δ</strong><p>保留刚才的测试，加入开发者的参考补丁 δ，原样重跑上一条测试命令，保存修复后日志 <code>log_post</code>。两次之间只改变了待验证的实现。</p></div></div>
+</div>
+<p><strong>测试失败和验证流程失败，差别在哪里？</strong> 如果断言要求返回 <code>strip-mixed-value</code>，实际得到 <code>__strip-mixed-value-</code>，测试已经执行到了断言，留下了一条有用的失败记录。如果依赖没装上、补丁无法应用，或者测试程序在生成可用结果前崩溃，就没法比较修复前后。这些候选题会被丢弃。</p>
+<p class="sourceLine">原文对照　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=19">A.3 · Executable Contexts 与 Validation Engine，p.19 ↗</a></p>
+<h3>日志拿到了，怎样判断这道题值得保留？</h3>
+<p><strong>先查修复前的日志。</strong> 论文会剔除 <code>log_pre</code> 中出现 <code>ImportError</code> 或 <code>AttributeError</code> 的候选题。比如测试直接导入了开发者新起名的函数，而题面没告诉模型该叫什么。模型即使写对了逻辑，也可能因为没猜中名字而失败。这两类异常是作者用来排查这类风险的信号。</p>
+<p><strong>再按测试名一一配对。</strong> 作者为不同仓库编写日志解析器，把两份日志分别转成「测试名 → 状态」。只有同一个测试在旧实现上失败、加上参考修复后通过，才算一条 <code>FAIL_TO_PASS</code>。在前面的检查都通过后，至少要找到一条这样的记录。</p>
+<div class="box"><table><thead><tr><th>同一条测试</th><th>只加 T</th><th>再加 δ</th><th>能作为入选证据吗？</th></tr></thead><tbody>
+<tr><td><code>FAIL_TO_PASS</code></td><td class="fail">失败</td><td class="pass">通过</td><td><b class="pass">能</b>，这条测试抓到了差异。</td></tr>
+<tr><td><code>PASS_TO_PASS</code></td><td>通过</td><td>通过</td><td>不能，但可检查回归。</td></tr>
+<tr><td><code>FAIL_TO_FAIL</code></td><td>失败</td><td>失败</td><td>不能，修复后仍然失败。</td></tr>
+<tr><td><code>PASS_TO_FAIL</code></td><td>通过</td><td>失败</td><td>不能，原先通过的测试变红了。</td></tr>
+</tbody></table></div>
+<div class="note"><strong>为什么不能只比较通过数量？</strong>　假设旧代码跑了 A、B 两项，A 失败、B 通过。修复后 A、B 都通过，说明 A 被修好。若第二次只运行了 B、C 且都通过，通过数也从 1 变成 2，却没有 A 修复后的记录。只看总数就会误判。</div>
+<p class="sourceLine">原文对照　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=19">A.3 · Examining Validation Logs，p.19 ↗</a>　<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3#page=20">四类测试结果及缓存，p.20 ↗</a></p>
+<details><summary>图 2 写着「PR passes all tests」，怎么理解？</summary><p>图 2 是整个流程的概览。正文 §2.1 和附录 A.3 给出了更具体的入选规则，要求验证流程可执行、排除上述异常，并确认至少一条测试从失败变为通过。附录还说明会缓存四种状态变化。这里按详细步骤解释数据筛选。第 4 节再讨论模型交卷时，怎样才算解决了整道题。</p></details>
+<h3>为什么工单是 #28694，任务编号却以 12983 结尾？</h3><p>Django 用自己的工单系统记录了<a target="_blank" rel="noopener noreferrer" href="https://code.djangoproject.com/ticket/28694">需求 #28694</a>。开发者在 GitHub 提交了<a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/pull/12983/files">修复 PR #12983</a>。SWE-bench 用仓库名和 PR 编号拼出任务编号 <code>django__django-12983</code>，所以读题找工单，查实现找 PR。上文介绍的是论文中的通用筛选流程。</p>
+<div class="box"><table><thead><tr><th>样本字段</th><th>在本题中的作用</th></tr></thead><tbody>
+<tr><td><code>base_commit</code></td><td>把仓库恢复到 <a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/tree/3bc4240d979812bd11365ede04c028ea13fdc8c6"><span class="mono">3bc4240d</span></a>，这时网址首尾仍会留下多余符号。</td></tr>
+<tr><td><code>problem_statement</code></td><td>将工单里的需求、示例输入、实际输出和期望结果整理成题面。</td></tr>
+<tr><td><code>patch</code></td><td>开发者的参考修复，也叫 gold patch。用它验证出题是否成立。</td></tr>
+<tr><td><code>test_patch</code></td><td>PR 中的测试改动，为 <code>test_slugify</code> 补上 7 组输入和期望输出。</td></tr>
+<tr><td><code>FAIL_TO_PASS</code><br><code>PASS_TO_PASS</code></td><td>两份测试名称列表。根据同一组测试在参考修复前后的表现来划分。</td></tr>
+</tbody></table></div>
+<p>标准解题时，Agent 看到的是问题描述和旧版仓库，可以读代码、运行已有测试、编写自己的复现脚本。评测方留着参考修复和额外测试。Agent 最终交回的改动叫 <code>model_patch</code>，要和数据集里的 <code>patch</code> 区分开。</p>
+<div class="note"><strong>一个容易混淆的细节</strong>　题目里的测试可以在公开数据集查到。“隐藏”指的是标准评测期间不把它们交给 Agent。自己搭环境时，别把包含答案的整条样本直接塞进提示词。</div>
+<details><summary>原版 2,294 道题来自哪些仓库？</summary><div class="bars"><div>Django<i style="width:100.00%"></i><span>850</span></div><div>SymPy<i style="width:45.41%"></i><span>386</span></div><div>scikit-learn<i style="width:26.94%"></i><span>229</span></div><div>Sphinx<i style="width:22.00%"></i><span>187</span></div><div>Matplotlib<i style="width:21.65%"></i><span>184</span></div><div>pytest<i style="width:14.00%"></i><span>119</span></div><div>xarray<i style="width:12.94%"></i><span>110</span></div><div>Astropy<i style="width:11.18%"></i><span>95</span></div><div>Pylint<i style="width:6.71%"></i><span>57</span></div><div>Requests<i style="width:5.18%"></i><span>44</span></div><div>Seaborn<i style="width:2.59%"></i><span>22</span></div><div>Flask<i style="width:1.29%"></i><span>11</span></div></div><p>Django 一家就占了约 37%。总解决率按题计数，每道题等权，所以 Django 上的表现对总分影响更大。读论文时也值得看一眼分仓库结果。</p></details>
+</section>
+<section id="eval">
+<div class="num">03　/　EVALUATION</div>
+<h2>新增了 7 组输入，为什么只记 1 项修复？</h2>
+<p>开发者把 7 组数据放在同一个测试方法 <code>test_slugify</code> 里，用循环逐个比较函数返回值和预期结果。我们先把每组输入单独拿出来，分别交给新旧函数。</p>
+<div class="checks"><table><thead><tr><th>PR 里新增的输入</th><th>修复前</th><th>修复后</th></tr></thead><tbody><tr><td><code>" multiple---dash and  space "</code></td><td class="pass">✓ 通过</td><td class="pass">✓ 通过</td></tr><tr><td><code>"\t whitespace-in-value \n"</code></td><td class="pass">✓ 通过</td><td class="pass">✓ 通过</td></tr><tr><td><code>"underscore_in-value"</code></td><td class="pass">✓ 通过</td><td class="pass">✓ 通过</td></tr><tr><td><code>"__strip__underscore-value___"</code></td><td class="fail">✕ 失败</td><td class="pass">✓ 通过</td></tr><tr><td><code>"--strip-dash-value---"</code></td><td class="fail">✕ 失败</td><td class="pass">✓ 通过</td></tr><tr><td><code>"__strip-mixed-value---"</code></td><td class="fail">✕ 失败</td><td class="pass">✓ 通过</td></tr><tr><td><code>"_ -strip-mixed-value _-"</code></td><td class="fail">✕ 失败</td><td class="pass">✓ 通过</td></tr></tbody></table></div>
+<p class="small">上表用 Python 单独运行了<a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/test.patch">新增的 7 组数据</a>，对照<a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/gold.patch">补丁</a>前后的函数逻辑。引号标明字符串边界，<code>\t</code> 和 <code>\n</code> 分别表示制表符和换行。这里没有运行完整的 Django 测试环境。</p>
+<p>旧函数有 4 组输出不符合预期，新函数 7 组都符合。<strong>测试框架按方法名记成绩。</strong> 在原测试方法里，只要一次断言失败，整个 <code>test_slugify</code> 就失败。它在修复后通过，因此官方清单里只有一条由失败转为通过的记录。</p>
+<div class="box"><table><thead><tr><th>官方分组</th><th>测试方法</th><th>修复前</th><th>修复后</th></tr></thead><tbody>
+<tr><td><code>FAIL_TO_PASS</code></td><td><code>test_slugify</code>（1 项）</td><td class="fail">✕ 失败</td><td class="pass">✓ 通过</td></tr>
+<tr><td><code>PASS_TO_PASS</code></td><td>同文件的其他 15 项</td><td class="pass">✓ 通过</td><td class="pass">✓ 通过</td></tr></tbody></table></div>
+<p>例如，<code>test_wrap</code> 检查文本换行。修改网址生成逻辑的同时，不能把原本正常的换行功能改坏。那 3 组新旧函数都答对的输入，仍然属于 <code>test_slugify</code>，不会被单列成 3 项回归测试。</p>
+<h3>给模型打分时，参考补丁就退场了</h3>
+<p><strong>入选数据集</strong>只需在前述检查后找到至少一条由失败转为通过的测试。<strong>模型拿到整题分数</strong>则需要通过全部缺陷检查，并且不能破坏回归检查。出题阶段已经保存了测试分组。评测时，评测程序（harness）只需检查模型交回的补丁能否满足这两组要求。下面按当前的 Docker 实现追踪一次执行，和原论文构建数据集时的 Conda 环境分开看。</p>
+<ol class="rail">
+<li><strong>准备同一起点</strong>根据本题的 <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/Dockerfile">Dockerfile</a> 创建可重复使用的运行环境，装好依赖，检出约定的仓库版本。每份候选补丁从干净环境开始。</li>
+<li><strong>应用模型改动</strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/run_evaluation.py#L229-L399">run_instance()</a> 把 <code>model_patch</code> 写入容器并尝试应用。补丁无法应用时，任务不能计为解决。</li>
+<li><strong>恢复测试文件，加入评测用例</strong>本题的 <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/eval.sh">eval.sh</a> 先恢复指定的测试文件，再应用测试补丁，运行 <code>./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 utils_tests.test_text</code>。这里只运行指定的 Django 测试模块。</li>
+<li><strong>按测试名核对日志</strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L179-L258">get_eval_tests_report()</a> 分组记录结果。只有 <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L309-L390">get_resolution_status()</a> 给出 FULL，这道题才会被记作已解决。</li>
+</ol>
+<details><summary>这道题的 16 项测试具体叫什么？</summary><p>它们都属于 <code>utils_tests.test_text.TestUtilsText</code>。下方仅展示方法名。</p><b class="mono">FAIL_TO_PASS</b><ol class="names"><li>test_slugify</li></ol><b class="mono">PASS_TO_PASS</b><ol class="names"><li>test_compress_sequence</li><li>test_format_lazy</li><li>test_get_text_list</li><li>test_get_valid_filename</li><li>test_normalize_newlines</li><li>test_phone2numeric</li><li>test_smart_split</li><li>test_truncate_chars</li><li>test_truncate_chars_html</li><li>test_truncate_html_words</li><li>test_truncate_words</li><li>test_unescape_entities</li><li>test_unescape_entities_deprecated</li><li>test_unescape_string_literal</li><li>test_wrap</li></ol>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/tests.json">查看原始 tests.json ↗</a></p></details>
+</section>
+<section id="score">
+<div class="num">04　/　SCORE LAB</div>
+<h2>16 项测试过了 15 项，能拿分吗？</h2>
+<p>试着切换「没修好」和「引入回归」。两种情况都只有一格红色，失败的原因却不同。点击任意格子，可以改变单项测试结果。</p>
+<div class="box"><div class="cap"><b>判分模拟</b><div class="seg" id="presets" role="group" aria-label="选择候选补丁的测试结果"><button aria-pressed="true">没修好</button><button aria-pressed="false">引入回归</button><button aria-pressed="false">全部通过</button></div></div>
+<div class="lab"><div class="small">每格代表一个测试　 <b class="pass">✓ 通过</b>　 <b class="fail">✕ 失败</b></div>
+<div class="testgroup"><span>FAIL_TO_PASS</span><div class="dots" id="f2p"></div><output id="fcount">0 / 1</output></div>
+<div class="testgroup"><span>PASS_TO_PASS</span><div class="dots" id="p2p"></div><output id="pcount">15 / 15</output></div>
+<div id="testStatus">选择任意一格可切换结果并查看测试名。</div>
+<div class="verdict" aria-live="polite"><b id="mark">0 / 1</b><div id="reason">test_slugify 仍然失败，原问题尚未解决。</div></div></div></div>
+<p class="small">测试名与分组来自真实样本。上面的候选补丁结果用于教学演示，未运行 Docker。实际评测还要区分跳过、预期失败、超时和无效日志。</p>
+<p>第一份补丁没通过 <code>test_slugify</code>。第二份修好了网址，却让 <code>test_wrap</code> 失败。两份补丁都得 0 分。只有原问题得到解决、原本通过的 15 项测试也维持通过，整道题才得 1 分。</p>
+<div class="formula"><b>% Resolved</b> = <span class="fraction"><span>完全解决的任务数</span><span>纳入评测的任务总数</span></span> × 100%</div>
+<p>例如，完整测试集上有 1,147 题达到 FULL，解决率就是 50%。每题等权，拥有上百条测试的题目也只算一题。</p>
+<details><summary>源码细节：跳过一个测试会发生什么？</summary><p>本题使用 <code>pass_and_fail</code>。在本文引用的<a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L85-L111">评分器版本</a>中，<code>SKIPPED</code> 在 FAIL_TO_PASS 中不能算修复，在 PASS_TO_PASS 中按维持原状处理。<code>XFAIL</code> 在这里被接受。不同版本或评分类型可能有差别，因此复现实验要记录评测代码版本。</p></details>
+</section>
+<section id="rl">
+<div class="num">05　/　AGENTIC RL</div>
+<h2>相同的 0 分，训练时该怎么看？</h2><p>把一次解题看作一条轨迹。Agent 每次读文件、改代码或运行命令，都会得到新的观察结果。如果直接用「解决得 1 分，否则得 0 分」作为强化学习的最终奖励，中间做对了哪一步，分数本身并不会告诉我们。</p>
+<p>一个 Agent 找错了文件，另一个找到了 <code>slugify()</code>，却只加了 <code>.strip('-')</code>。后者可以处理 <code>---hello---</code>，遇到 <code>___hello___</code> 就失效了。两份补丁的最终奖励都是 0，前者需要改进代码定位，后者则漏掉了需求的一半。</p>
+<div class="note"><strong>训练时可以多记录什么？</strong>　单独记录 Agent 有没有定位到目标函数、能否应用补丁、缺陷测试和回归测试各通过了几项。再检查它有没有自己构造「两端有符号」「中间有下划线」「空格与符号混排」这三种输入。这样就能回看是哪一步出了问题。</div>
+<p>这些诊断信号属于训练设计，原版的核心指标是解决率。公开测试集应留作评估，避免把参考补丁和隐藏测试放进训练轨迹。比较两个模型时，也要固定工具、交互预算和重试次数。</p>
+</section>
+<section id="refs"><div class="num">06　/　REFERENCES</div><h2>文献与源码</h2>
+<ol class="refs">
+<li><small>01</small><div><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2310.06770v3">SWE-bench 原论文 ↗</a>　<em>Jimenez 等，ICLR 2024。阅读第 2 节和附录 A，尤其是表 9、表 10。</em></div></li>
+<li><small>02</small><div><a target="_blank" rel="noopener noreferrer" href="https://code.djangoproject.com/ticket/28694">Django 工单 #28694</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/pull/12983/files">修复 PR #12983</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/blob/3bc4240d979812bd11365ede04c028ea13fdc8c6/django/utils/text.py#L394-L407">旧版函数</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/django/django/blob/3bc4240d979812bd11365ede04c028ea13fdc8c6/tests/utils_tests/test_text.py#L190-L204">测试循环</a></div></li>
+<li><small>03</small><div><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/datasets/princeton-nlp/SWE-bench">原版数据集</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/task.yaml">任务元数据</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/test.patch">测试补丁</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/gold.patch">参考补丁</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench-tasks/blob/3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d/tasks/django__django-12983/tests.json">测试分组</a></div></li>
+<li><small>04</small><div><a target="_blank" rel="noopener noreferrer" href="https://www.swebench.com/SWE-bench/guides/evaluation/">官方评测指南</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/run_evaluation.py">执行流程</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py">评分逻辑</a>　<em>源码链接已固定到本文核对的版本。</em></div></li>
+</ol></section></main></div>
+<footer><span class="mono">Learn2LLM　/　Benchmark 01</span><a href="#home">回到顶部 ↑</a></footer></div>
+</div>
+<script>
+(function(){
+const root=document.getElementById("home"),$=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
+const press=(s,i)=>all(s+' button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+const sample=['___This is a test ---','Hello, World!','__hello_world---'],input=$('#slugText');
+function draw(){
+ const raw=input.value;
+ press('#modes',sample.indexOf(raw));
+ if(/[^\x20-\x7e]/.test(raw)){
+ $('#before').textContent=$('#after').textContent='—';
+ $('#explain').textContent='请使用英文、数字或半角标点。完整的 Django 函数还会处理 Unicode。';return}
+ const clean=raw.toLowerCase().replace(/[^\w\s-]/g,'');
+ const old=clean.trim().replace(/[-\s]+/g,'-'),fixed=clean.replace(/[-\s]+/g,'-').replace(/^[-_]+|[-_]+$/g,'');
+ $('#before').textContent=old||'（空）';$('#after').textContent=fixed||'（空）';
+ $('#before').className=old===fixed?'':'fail';
+ $('#explain').textContent=!fixed?'清理后没有可用字符，函数返回空字符串。':old===fixed?'两次输出相同。这个输入可以检查已有行为是否保持。':fixed.includes('_')?'只清理两端。标题中间的下划线仍然保留。':'两端多余的符号消失了，单词之间的分隔符保留下来。'}
+all('#modes button').forEach((b,i)=>b.onclick=()=>{input.value=sample[i];draw()});input.oninput=draw;input.value=sample[0];draw();
+const names=all('.names li').map(n=>n.textContent);
+const states=[0,1,2].map(k=>names.map((n,i)=>k===0?i>0:k===1?n!=='test_wrap':true));
+let current=states[0].slice();
+function score(){
+ const f=Number(current[0]),p=current.slice(1).filter(Boolean).length;
+ const ok=f===1&&p===15;
+ $('#fcount').textContent=f+' / 1'; $('#pcount').textContent=p+' / 15';
+ $('#mark').textContent=(ok?1:0)+' / 1';
+ $('.verdict').classList.toggle('ok',ok);
+ let reason=ok?'test_slugify 通过，15 项回归测试也全部通过。该任务记为已解决。':
+ (f?'test_slugify 已通过。':'test_slugify 仍然失败。')+(p<15?'有 '+(15-p)+' 项回归测试失败。':'15 项回归测试全部通过。')+'该任务未解决。';
+ $('#reason').textContent=reason;
+ all('.dots button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(current[i]));b.textContent=current[i]?'✓':'✕';b.setAttribute('aria-label',names[i]+(current[i]?' 已通过':' 失败'))});
+ press('#presets',states.findIndex(st=>st.every((v,i)=>v===current[i])))}
+names.forEach((name,i)=>{let b=document.createElement('button');b.title=name;function display(){$('#testStatus').textContent=name+' · '+(current[i]?'通过':'失败')}b.onclick=()=>{current[i]=!current[i];score();display()};b.onfocus=b.onmouseenter=display;$(i<1?'#f2p':'#p2p').appendChild(b)});
+all('#presets button').forEach((b,i)=>b.onclick=()=>{current=states[i].slice();score();$('#testStatus').textContent='选择任意一格可切换结果并查看测试名。'});score();
+$('#theme').onclick=()=>{let d=document.documentElement.classList.toggle('night');$('#theme').setAttribute('aria-pressed',String(d))};
+function menu(open){$('#toc').classList.toggle('show',open);$('.menu').setAttribute('aria-expanded',String(open))}
+$('.menu').onclick=()=>menu(!$('#toc').classList.contains('show'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function read(){let h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(h>0?100*Math.min(1,Math.max(0,scrollY/h)):0)+'%';let section='case';all('main section').forEach(s=>{if(s.getBoundingClientRect().top<130)section=s.id});if(h>0&&scrollY>=h-2)section='refs';all('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+section))}
+window.addEventListener('scroll',read,{passive:true});window.addEventListener('resize',read);document.addEventListener('toggle',read,true);read();
+})();
+</script>
+</body></html>
+
