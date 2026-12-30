@@ -22,3 +22,7 @@
 **[SWE-bench Pro · 和原版、Verified 差在哪？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Pro/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Pro/swe-bench-pro.html)
 
 从 NodeBB 论坛的排序功能出发，看看 Pro 怎样重新出题，以及为什么先取一页再倒序，可能通过测试却漏掉最久没人回复的帖子。
+
+**[SWE-bench Lite · 300 道题里，有多少也在 Verified？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Lite/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Lite/swe-bench-lite.html)
+
+回到 Django 的 `slugify()`，看看同一道题为什么进了 Lite 却没进 Verified，再看看只比较两版共有的 93 道题时，成绩会怎么变。
