@@ -18,3 +18,7 @@
 **[SWE-bench Verified · 和原版有什么区别？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Verified/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Verified/swe-bench-verified.html)
 
 从 Pylint 的一个函数名出发，看看 1,699 道候选题怎样选出 500 道，以及为什么三个人审过的题，仍可能把正确的补丁判成 0 分。
+
+**[SWE-bench Pro · 和原版、Verified 差在哪？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Pro/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Pro/swe-bench-pro.html)
+
+从 NodeBB 论坛的排序功能出发，看看 Pro 怎样重新出题，以及为什么先取一页再倒序，可能通过测试却漏掉最久没人回复的帖子。
