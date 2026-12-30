@@ -34,3 +34,7 @@
 **[Terminal-Bench 2.1 · 程序跑对了，为什么还得 0 分？](./coding%20agentic%20RL/benchmark/terminal-bench/2.1/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/terminal-bench/2.1/terminal-bench-2.1.html)
 
 从编译后多出来的 `cmain` 文件出发，看看 2.1 怎样修正旧版误判，再用一道 SQLite 优化题试试，为什么只慢 1 毫秒就可能从 1 分变成 0 分。
+
+**[Terminal-Bench 4.1 · 和 2.1 比，交卷后发生了什么？](./coding%20agentic%20RL/benchmark/terminal-bench/4.1/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/terminal-bench/4.1/terminal-bench-4.1.html)
+
+从一块少打了一个孔的底板出发，看看为什么交了 3D 零件文件还要再跑脚本，以及 4.1 怎样用 4.0 保存的答卷重新评分。
