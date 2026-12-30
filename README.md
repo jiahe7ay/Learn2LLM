@@ -30,3 +30,7 @@
 **[SWE-bench Multilingual · Pro 也有多种语言，区别在哪？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Multilingual/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Multilingual/swe-bench-multilingual.html)
 
 从 Apache Druid 的 `pow` 运算出发，看看交换底数和指数为什么会影响缓存，再对照 Pro 的论坛排序题，比较两版怎样考查 Agent 的工程能力。
+
+**[Terminal-Bench 2.1 · 程序跑对了，为什么还得 0 分？](./coding%20agentic%20RL/benchmark/terminal-bench/2.1/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/terminal-bench/2.1/terminal-bench-2.1.html)
+
+从编译后多出来的 `cmain` 文件出发，看看 2.1 怎样修正旧版误判，再用一道 SQLite 优化题试试，为什么只慢 1 毫秒就可能从 1 分变成 0 分。
