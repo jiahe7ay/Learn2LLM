@@ -26,3 +26,7 @@
 **[SWE-bench Lite · 300 道题里，有多少也在 Verified？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Lite/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Lite/swe-bench-lite.html)
 
 回到 Django 的 `slugify()`，看看同一道题为什么进了 Lite 却没进 Verified，再看看只比较两版共有的 93 道题时，成绩会怎么变。
+
+**[SWE-bench Multilingual · Pro 也有多种语言，区别在哪？](./coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Multilingual/README.md)**　[下载交互版 HTML](https://github.com/jiahe7ay/Learn2LLM/raw/refs/heads/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Multilingual/swe-bench-multilingual.html)
+
+从 Apache Druid 的 `pow` 运算出发，看看交换底数和指数为什么会影响缓存，再对照 Pro 的论坛排序题，比较两版怎样考查 Agent 的工程能力。
