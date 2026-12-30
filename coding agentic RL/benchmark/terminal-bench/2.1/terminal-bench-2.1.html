@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal-Bench 2.1｜程序跑对了，为什么还得 0 分？ · Learn2LLM</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:#faf9f6;color:#242339;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}main,nav,footer{width:min(100% - 38px,980px);margin:auto}header{background:#faf9f6f5;position:sticky;top:0;z-index:3;border-bottom:1px solid #dedce5}nav,.row,.tabs{display:flex;align-items:center;gap:16px}nav{height:62px;font-size:14px}nav a:first-child{margin-right:auto;font-weight:800;font-size:18px;letter-spacing:-.6px;color:#242339}nav b{color:#6842cb}a{color:#6141bf;text-decoration:none}a:hover{text-decoration:underline}article,footer{max-width:780px;margin:auto}section{margin:62px 0;border-top:1px solid #d8d5df;padding-top:34px}h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.32;letter-spacing:-.035em}h1{font-size:clamp(32px,4vw,51px);margin:13px 0 19px}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:19px}p{color:#45445b}code,pre,.tag,output,.num{font-family:ui-monospace,Menlo,Consolas,monospace}code{font-size:.91em;color:#5934af;overflow-wrap:anywhere}small,.note,footer{font-size:14px;color:#66657a}.tag{color:#6541bc;font-size:13px;letter-spacing:.08em;font-weight:bold}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;padding:58px 0 36px}.hero p{font-size:18px;max-width:530px}.hero svg{width:100%}.box{padding:25px;background:white;border:1px solid #dedce7;border-radius:17px;margin:24px 0;box-shadow:0 5px 0 #24233905}.lab{margin:0;background:#25233b;color:white;border-radius:20px;padding:28px}.lab p,.lab small{color:#d1cde7}.lab .tag{color:#bcabff}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.lab .split>div+div{border-left:1px solid #504e67;padding-left:26px}button,label{cursor:pointer;font:inherit;font-size:14px;font-weight:600}button{border:1px solid #dad6e8;padding:8px 14px;border-radius:9px;background:white;color:#4c4962}button[aria-pressed=true]{background:#6542c5;color:white;border-color:#6542c5}.lab button{background:#36334e;color:white;border-color:#625e7d}.lab button[aria-pressed=true]{background:#d9ceff;color:#2a2051}.tabs{gap:8px;flex-wrap:wrap;margin:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#eeeaff}pre b{color:#bcacff}.ok{color:#83e9c7}.bad{color:#ffac98}.lab output{font-weight:bold;font-size:16px}#reason{font-size:14px;margin:8px 0 0}.row{justify-content:space-between;flex-wrap:wrap}.num{font-size:31px;color:#6440bc;font-weight:bold}input{accent-color:#6744cb;width:17px;height:17px;vertical-align:middle}label{display:block;padding:6px 0}canvas{display:block;width:100%;margin:18px 0}aside{margin:22px 0;padding:16px 20px;background:#ede9fb;border-radius:0 12px 12px 0;border-left:4px solid #704dca}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:9px 5px;border-bottom:1px solid #eae8ee}th{color:#636076;font-weight:500}.bar{height:12px;background:#eeecf5;border-radius:4px;overflow:hidden;margin:5px 0 14px}.bar i{display:block;height:100%;background:#8261d8}.bar:first-of-type i{background:#6042bf}summary{cursor:pointer;color:#6141bf}footer{padding:26px 0 65px;border-top:1px solid #ddd}footer a{display:block;margin-top:10px}#bars{font-size:14px}.ref{font-size:13px;white-space:nowrap}#counts{font-weight:bold;color:#176953}#gridmsg{margin:0}.label{margin-bottom:10px}strong{color:#25233b}
+@media(max-width:730px){.hero,.split{grid-template-columns:1fr}.hero{padding:34px 0 20px;gap:0}.hero svg{max-width:290px;margin:auto}.hero p{font-size:16px}.lab .split>div+div{border:0;border-top:1px solid #504e67;padding:18px 0 0}.lab,.box{padding:17px}nav{gap:12px;font-size:13px}.num{font-size:24px}section{margin:42px 0}pre{font-size:13px}.tabs{gap:6px}button{padding:8px 10px}td,th{font-size:13px}nav a:first-child{font-size:16px}}
+@media print{header{position:static}.box,.lab,svg{break-inside:avoid}*{print-color-adjust:exact}}
+.intro{max-width:820px;margin:42px auto 0}.intro h1{font-size:clamp(29px,4vw,46px)}.intro>p{font-size:18px}.compare{padding:8px 20px 14px;margin:20px 0 0}.compare table{table-layout:fixed}.compare td,.compare th{padding:12px 10px;line-height:1.6}.compare th:first-child{width:18%}.compare thead th{color:#27243c;font-weight:bold}.compare thead th:last-child{color:#603bb9}.compare tbody th{font-weight:600}.compare td[colspan]{text-align:center}.compare tr:last-child>*{border:0}.compare tbody tr:nth-child(-n+3) td:last-child{background:#f3efff}.hero{padding-top:34px}.hero h2{margin:12px 0;font-size:clamp(25px,3vw,36px)}
+@media(max-width:730px){.intro{margin-top:28px}.intro>p{font-size:16px}.compare{padding:6px}.compare td,.compare th{padding:10px 5px}.compare th:first-child{width:22%}.compare td[colspan]{text-align:left}nav{gap:9px}nav a:first-child{font-size:14px}}
+@media(max-width:355px){nav b{display:none}nav{font-size:12px;gap:7px}}
+.intro{max-width:850px}.intro h1 span{display:block;color:#6542c5;font-size:.86em;margin-top:5px}.lab{margin:24px 0}.lab p{margin:10px 0;color:#ddd8f4;font-size:15px}.lab code{color:#c9bafa}.lab label{font-weight:400}.lab input{accent-color:#b7a1ff}.lab h3,h2{margin-top:10px}.lab .row{gap:6px}.shell{background:#171629;border-radius:12px;padding:15px 18px;margin:14px 0}.shell pre{margin:0}.shell .tag{font-size:12px;margin-bottom:8px}.ver{border-top:1px solid #514e6b;margin-top:16px;padding-top:13px}.ver output{display:block}.lab .note{font-size:13px;margin-bottom:0;color:#bdb8d4}.lab button{font-family:inherit}.lab label{display:flex;align-items:center;gap:6px}.lab label input{flex-shrink:0}.compare tbody tr:nth-child(n) td:last-child{background:#f1edff}.compare td,.compare th{vertical-align:top}.box h3{margin-top:0}h3{margin-top:26px}td{vertical-align:top}input[type=range]{width:100%;height:24px;margin:6px 0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9e83fc;outline-offset:2px}.rounds{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}.rounds span{padding:8px 1px;background:#393654;border-radius:8px;text-align:center;font:600 17px/1.5 Menlo,monospace}.rounds span:nth-child(3){background:#d8caff;color:#2a1d4f}.lab .row small{font-size:13px}.bar i{background:#7154bf}.bar.old i{background:#9792af}.bar.fresh i{background:#11836b}#graph{margin-top:19px}#graph .row{font-size:14px;gap:5px}#graph b{font-variant-numeric:tabular-nums}#graph p{margin:6px 0 12px;font-size:14px}.group{margin:18px 0 25px}.group h3{font-size:16px;margin-bottom:7px}.group .bar{margin:3px 0 8px}.num{font-size:24px}select{width:100%;padding:11px 10px;font:inherit;background:#f9f7ff;border-radius:8px;color:#392975;border:1px solid #c9bfeb}summary{line-height:1.6}details{margin-top:14px}details p{margin-top:12px}.mono{font-family:Menlo,monospace}.ref{font-size:13px}.step{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.step button{padding:10px 3px}.step button span{display:block;font-family:Menlo,monospace;font-size:12px}.box .last{margin-bottom:0}.schema{background:#f1eef8;color:#302553;border-radius:10px;padding:16px}.lab #poly{margin-bottom:3px}.intro .lab p{font-size:15px}.lab .tag{letter-spacing:.05em}
+@media(max-width:650px){.intro h1{font-size:clamp(23px,7vw,33px)}.intro h1 span{font-size:.86em}.lab .split{gap:4px}.lab .split>div+div{border:0;padding:0}.lab button{font-size:13px}.lab .tag{font-size:11px}.shell{padding:12px}.shell pre{font-size:12px}.step button{font-size:12px}.compare td,.compare th{font-size:13px}.rounds span{font-size:14px}.lab small{font-size:13px}.box{padding:15px}.box.compare{padding:6px}.schema{font-size:12px;padding:12px}nav{gap:8px}#graph .row{font-size:13px}.intro .lab{margin-top:16px}#graph b{font-size:12px}}
+</style>
+<header><nav><a href="https://github.com/jiahe7ay/Learn2LLM"><b>⌘</b> Learn2LLM</a><a href="#case">真题</a><a href="#compare">对比</a><a href="#sql">判分</a><a href="#scores">成绩</a><a href="#rl">训练</a></nav></header>
+<main><div class="intro" id="case">
+<div class="tag">TERMINAL-BENCH　/　01　 ·　Coding Agentic RL</div>
+<h1>Terminal-Bench 2.1<span>程序跑对了，为什么还得 0 分？</span></h1>
+<p>Agent 写了一个文件，既能用 Python 运行，也能用 GCC 编译。为了确认两种方式都能算对斐波那契数，它亲自编译了一次。结果，目录里多出来的那个可执行文件，让它在旧版评测里丢了整道题的分。</p>
+<div class="lab"><div class="tag">实验 01　/　polyglot-c-py　·　目录检查模拟</div>
+<div class="split"><div>
+<div class="shell"><pre><b>$</b> cd /app/polyglot
+<b>$</b> python3 main.py.c 10
+<span class="ok">55</span>
+<b>$</b> gcc main.py.c -o cmain
+<b>$</b> ./cmain 10
+<span class="ok">55</span></pre></div>
+<label><input id="binary" type="checkbox" checked> 交卷时保留编译产物 cmain</label></div>
+<div><div class="tabs" id="version"><button>2.0 旧测试</button><button>2.1 新测试</button></div>
+<small>验证器启动前的目录</small><pre id="files"></pre>
+<div aria-live="polite"><output id="poly"></output><p id="pwhy"></p></div></div></div>
+<p class="note">试着保留 cmain，只切换版本。假设两种运行方式的全部功能测试都通过。页面模拟判分逻辑，不会在你的电脑上执行命令。</p></div></div>
+<article>
+<p><a href="https://github.com/harbor-framework/terminal-bench-2/blob/main/polyglot-c-py/tests/test_outputs.py">2.0 的验证器</a>要求目录里只有 <code>main.py.c</code>。讽刺的是，过了这一关，验证器自己也会编译出 <code>cmain</code>。<a href="https://github.com/harbor-framework/terminal-bench-2-1/blob/main/tasks/polyglot-c-py/tests/test_outputs.py">2.1 改成检查源文件是否存在</a>，再编译并验证两种运行方式的输出。</p>
+<p>官方发布时，这道题在多组模型与 Agent 的实验中，通过率提升了 <strong>84.3 个百分点</strong>。变动发生在判分环节。只看最后那个 0，很容易误以为 Agent 没写对程序。<a class="ref" href="#s1">[1]</a></p>
+<section id="compare"><div class="tag">01　/　从代码补丁到终端环境</div><h2>和 SWE-bench 相比，交卷时看什么？</h2>
+<p>在 <a href="https://github.com/jiahe7ay/Learn2LLM/tree/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Pro">SWE-bench Pro</a> 的论坛排序题里，最终交给评测器的是一份代码补丁。到了 Terminal-Bench，验证器可以直接打开 Agent 留下的文件、运行程序、查询数据库，或者检查服务是否按要求工作。</p>
+<div class="box compare"><table><thead><tr><th>对比项</th><th>SWE-bench Pro V2</th><th>Terminal-Bench 2.1</th></tr></thead>
+<tbody><tr><th>公开题量</th><td>642 题</td><td>89 题</td></tr>
+<tr><th>任务来源</th><td>根据真实代码提交整理工程需求</td><td>为具体目标准备指令、初始环境和验证程序</td></tr>
+<tr><th>工作范围</th><td>修改已有代码仓库，修复缺陷或实现功能</td><td>可以编译软件、配置服务、处理数据，也可以编写和调试代码</td></tr>
+<tr><th>交付内容</th><td>代码差异，在干净环境重放</td><td>按题目要求留下文件、程序或可验证的环境状态</td></tr>
+<tr><th>判分依据</th><td>指定的目标测试和回归测试</td><td>每道题独立定义验证逻辑，可以同时检查正确性、性能和约束</td></tr></tbody></table></div>
+<p>两类 Agent 都能用终端。差别在于<strong>哪些操作留下的结果会随它一起交卷</strong>。例如配置 Nginx 日志时，配置文件放在哪里、运行中的服务是否读到了它，都可能影响验收。<a class="ref" href="#s2">[2]</a></p>
+<div class="box"><h3>打开一个 Harbor 任务目录</h3>
+<p>Harbor 负责准备环境、运行 Agent 和收集评分。点开下面四步，跟踪一份任务从启动到交卷的过程。</p>
+<div class="step" id="stage"><button><span>01</span>建环境</button><button><span>02</span>读任务</button><button><span>03</span>执行</button><button><span>04</span>验收</button></div>
+<div aria-live="polite"><pre class="schema" id="path"></pre><p class="last" id="desc"></p></div></div>
+</section>
+<section id="sql"><div class="tag">02　/　QUERY-OPTIMIZE</div><h2>查出来的每一行都对，慢 1 毫秒也会失败吗？</h2>
+<p>这道题给 Agent 一个 SQLite 词库 <code>/app/oewn.sqlite</code> 和一条很慢的查询 <code>/app/my-sql-query.sql</code>。Agent 要在不修改数据库的前提下，把更快的等价查询写进 <code>/app/sol.sql</code>。题目要求只写一条 SQL，不加注释，以分号结束。<a class="ref" href="#s3">[3]</a></p>
+<p>这道题给 Agent 900 秒，给验证器 1,800 秒，容器有 1 个 CPU 核心、2 GB 内存。这里有两只不同的钟。前者限制 Agent 做题的时间，后者给测试程序留出执行和计时的时间。</p>
+<h3>速度跟谁比？</h3>
+<p>验证器拿出一份参考查询。两份查询先预热，再交替改变执行顺序，各计时 5 次。取各自的中位数，要求提交查询的耗时<strong>最多为参考查询的 1.05 倍</strong>。即使比原始查询快很多，也可能过不了这一关。</p>
+<div class="lab"><div class="tag">实验 02　/　六项测试 · 模拟计时</div><h3>参考中位数固定为 100 ms</h3>
+<div class="row"><small>提交查询的 5 次耗时，按从小到大排列</small><small>单位 ms</small></div>
+<div class="rounds" id="runs"></div>
+<label for="speed">拖动中位数，观察 105 和 106 的差别</label><input id="speed" type="range" min="70" max="150" value="106" step="1">
+<div class="tabs" id="speedsets"><button>80 ms</button><button>105 ms</button><button>106 ms</button><button>一次特别慢</button></div>
+<div class="row"><small>性能判定</small><output id="timing"></output></div>
+<div class="ver" id="checks">
+<label><input type="checkbox" checked disabled> 参考查询和原查询结果一致（固定）</label>
+<label><input type="checkbox" checked> 数据库文件的字节完全没变</label>
+<label><input type="checkbox" checked> 返回的列名、行数、行序和内容完全一致</label>
+<label><input type="checkbox" checked> 只有一条合法查询，以分号结尾</label>
+<label><input type="checkbox" checked> SQL 长度不超过 2,000 个字符</label></div>
+<div class="ver" aria-live="polite"><div class="row"><output id="reward"></output><button id="reset">恢复初始条件</button></div><p id="reason"></p></div>
+<small>数值为教学示例，阈值和六项检查取自真实验证器。选择“一次特别慢”会把最慢的一次改为 900 ms，保持中位数不变。</small></div>
+<p>为什么要关心数据库的字节有没有变？假设 Agent 为提速新建索引，后来又删掉了它。逻辑内容可能恢复了，磁盘上的文件仍可能不同。验证器比较数据库文件的校验值，2.1 的题面也明确要求不得修改数据库文件。</p>
+<aside><strong>从 5/6 到 0 分。</strong> 这道题的 <code>test.sh</code> 读取 pytest 的退出状态，全部通过才向 <code>/logs/verifier/reward.txt</code> 写入 1，测试失败则写入 0。页面里的通过项数用于排查错误，不折算成部分奖励。</aside>
+</section>
+<section><div class="tag">03　/　版本修订</div><h2>还是 89 道题，2.1 修了什么？</h2>
+<p>2026 年 5 月 6 日，团队发布 2.1。<a href="#s1">发布报告</a>逐题列出了 28 道修订任务。修订集中在三个方面。</p>
+<table><thead><tr><th>问题</th><th>会怎样影响判分？</th><th>复查时看什么？</th></tr></thead><tbody>
+<tr><td>外部依赖变化</td><td>镜像没变，远端下载的内容却变了。</td><td>下载记录、资源版本和可用性</td></tr>
+<tr><td>资源配置不匹配</td><td>合理的实现也可能因硬件或超时限制而失败。</td><td>CPU、内存、超时和容器设置</td></tr>
+<tr><td>题面与验证条件不一致</td><td>本来允许的编译操作留下了文件，测试却拒绝它。</td><td>逐条对照指令和断言</td></tr></tbody></table>
+<p style="margin-top:16px">报告列出了 9 道受外部依赖变化影响的题，以及 8 道至少有一种有效方案无法在原资源预算下稳定完成的题。修订也可能让通过率下降，比如 <code>overfull-hbox</code> 在发布对照里下降了 18.6 个百分点。</p>
+<details><summary>为什么官方资料里还有 26 道、PostgreSQL 两种说法？</summary>
+<p>仓库 README 和早期 <a href="https://github.com/harbor-framework/terminal-bench-2/pull/53">PR #53</a> 写 26 道。正式发布页列出 28 道，并附逐题结果，因此本文使用 28。发布页对 SQL 案例的描述也和实际文件不一致。本文按 2.1 仓库中的 <a href="#s3">instruction.md 和测试代码</a> 讲解，两者都使用 SQLite。</p></details>
+</section>
+<section id="scores"><div class="tag">04　/　成绩对照</div><h2>分数涨了，模型就变强了吗？</h2>
+<p>同样是 Opus 4.6 搭配 Claude Code，发布实验里从 58.0% 升到 70.1%。这两列的题目版本不同。要看清变化，可以先固定模型，在每个框架内比较版本，再固定版本看框架间的差距。</p>
+<div class="box"><h3>7 个模型，14 组模型与 Agent 组合</h3>
+<label for="model">选择模型</label><select id="model"></select>
+<div class="tabs" id="view"><button>按框架看版本</button><button>按版本看框架</button></div>
+<div id="graph" aria-live="polite"></div>
+<small>来源为<a href="#s1">官方发布对照</a>，横条满宽为 100%。图中差值用展示到小数点后一位的成绩相减，可能与官方未取整数据算出的差值相差 0.1 个百分点。</small>
+</div>
+<p>14 组里有 12 组在新版上提高，2 组下降。同一个 GPT-5.3-Codex 在 2.1 上搭配 Codex CLI 得 79.1%，搭配 Terminus 2 得 68.5%。这 10.6 个百分点描述的是两套系统的差距。工具、提示词、预算和运行波动都可能参与其中。</p>
+<p>还要区分两种“跑 5 次”。SQL 实验是同一次交卷后，验证器把查询计时 5 次。官方榜单要求每题至少进行 5 次完整的 Agent 尝试。89 道题至少要跑 445 次任务。<a class="ref" href="#s4">[4]</a></p>
+</section>
+<section id="rl"><div class="tag">05　/　CODING AGENTIC RL</div><h2>拿到一个 0，先翻哪一段日志？</h2>
+<p>把一次任务看成一个回合。Agent 读到的是终端输出和它主动查看的文件。每次执行命令都可能改变环境。把这些观察与动作按顺序连起来，就是一条轨迹。验证器最后给出奖励。</p>
+<div class="box"><h3>三条不同的失败轨迹</h3><div class="tabs" id="trace"><button>目录检查</button><button>性能不达标</button><button>环境故障</button></div>
+<div aria-live="polite"><pre class="schema" id="log"></pre><p id="next" class="last"></p></div>
+<small>日志为示意，环境异常需要先确认任务是否产生了有效评分。</small></div>
+<p>用这些任务分析 Agent 时，我会分别保留任务版本、环境启动状态、操作轨迹、各项测试结果和最终奖励。先确认评测正常结束，再区分是哪一步出了问题。否则，网络中断和写错 SQL 都可能被归进同一个失败统计。</p>
+<aside>如果要训练类似技能，可以另建训练任务，保留官方题目做独立评测。回到开头，Agent 主动编译验证是有价值的行为。把一次目录误判当成学习信号，反而可能鼓励它少做一次检查。</aside>
+</section></article></main>
+<footer><h3>原始材料与源码</h3>
+<a id="s1" href="https://www.tbench.ai/news/terminal-bench-2-1">[1] Terminal-Bench 2.1 正式发布说明 · 修订任务与历史成绩 ↗</a>
+<a id="s2" href="https://github.com/harbor-framework/terminal-bench-2-1/tree/main/tasks">[2] 官方 89 道任务目录 ↗</a>
+<a href="https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md">SWE-bench Pro V2 · 公开集与复评协议 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench-2-1/tree/main/tasks/polyglot-c-py">C / Python 同源程序 · 任务与测试 ↗</a>
+<a id="s3" href="https://github.com/harbor-framework/terminal-bench-2-1/tree/main/tasks/query-optimize">[3] SQL 优化题 · 题面、容器配置与参考方案 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench-2-1/blob/main/tasks/query-optimize/tests/test_outputs.py">SQL 评分源码 · 六项检查和耗时阈值 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench-2-1/blob/main/tasks/query-optimize/tests/test.sh">SQL 验证入口 · 生成 reward.txt ↗</a>
+<a id="s4" href="https://github.com/harbor-framework/terminal-bench-2-1#submitting-to-the-leaderboard">[4] 评测仓库 · 榜单提交与重复试验要求 ↗</a>
+<a href="https://github.com/jiahe7ay/Learn2LLM/tree/main/coding%20agentic%20RL/benchmark/swe-bench">← 系列回读　SWE-bench 学习笔记</a>
+</footer>
+<script>
+const el=id=>document.getElementById(id);
+function tabs(id,fn,initial=0){
+ const buttons=[...el(id).querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(i)});
+ buttons[initial].click()
+}
+let version=0;
+function poly(){
+ const extra=el('binary').checked,ok=version||!extra;
+ el('files').textContent=extra?'/app/polyglot/\n├── main.py.c\n└── cmain':'/app/polyglot/\n└── main.py.c';
+ el('poly').className=ok?'ok':'bad';el('poly').textContent=ok?'✓ 模拟得分 1 / 1':'× 模拟得分 0 / 1';
+ el('pwhy').textContent=!ok?'旧版要求目录中只能有源文件，程序还没跑就被判失败。':extra?'新版确认源文件存在，允许保留编译产物。':'目录只有源文件，两版均能进入功能测试。'
+}
+el('binary').onchange=poly;tabs('version',i=>{version=i;poly()});
+tabs('stage',i=>{
+ el('path').textContent=['task.toml\nenvironment/Dockerfile','instruction.md','/app/oewn.sqlite\n/app/my-sql-query.sql\n→ /app/sol.sql','tests/test.sh → tests/test_outputs.py\n→ /logs/verifier/reward.txt'][i];
+ el('desc').textContent=['框架根据任务配置创建容器，确定镜像、内存、网络和时间限制。不同任务的预算可以不同。','Agent 读到用户要求和初始文件。参考解法放在 solution 目录，供评测维护者校验任务。','以 SQL 题为例，Agent 可以先查表结构、读原查询、检查执行计划，再保存新查询并自行验证。','任务结束后，验证器在留下的环境中执行检查。SQL 题根据测试退出状态把 0 或 1 写入奖励文件。'][i]
+});
+const checks=[...document.querySelectorAll('#checks input')],range=el('speed');
+let outlier=false;
+function compute(){
+ let t=+range.value,times=[t-7,t-2,t,t+2,outlier?900:t+6];
+ range.setAttribute('aria-valuetext',t+' 毫秒');
+ el('runs').innerHTML=times.map(x=>'<span>'+x+'</span>').join('');
+ let pass=t<=105;
+ el('timing').className=pass?'ok':'bad';el('timing').textContent=t+(pass?' ≤ ':' > ')+'105 ms';
+ let fails=['参考结果','数据库完整性','查询结果','SQL 格式','代码长度'].filter((x,i)=>!checks[i].checked);
+ if(!pass)fails.push('性能');
+ el('reward').className=fails.length?'bad':'ok';el('reward').textContent='通过 '+(6-fails.length)+'/6　奖励 '+(fails.length?0:1);
+ el('reason').textContent=fails.length?'未通过的检查包括'+fails.join('、')+'。'+(!pass?'中位数超过上限 '+(t-105)+' ms。':''):'全部满足。取消任意一项，再观察最终奖励。';
+ [...el('speedsets').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(outlier?i===3:[80,105,106][i]===t)));
+}
+range.oninput=()=>{outlier=false;compute()};checks.forEach(x=>x.onchange=compute);
+[...el('speedsets').children].forEach((b,i)=>b.onclick=()=>{outlier=i===3;if(!outlier)range.value=[80,105,106][i];compute()});
+el('reset').onclick=()=>{range.value=106;outlier=false;checks.forEach(x=>x.checked=true);compute()};compute();
+const series=[["GPT-5.3-Codex (Codex CLI)","73.3%","79.1%","+5.8%"],["GPT-5.4 (Codex CLI)","76.0%","77.3%","+1.3%"],["Gemini 3.1 Pro (Terminus 2)","63.0%","70.7%","+7.6%"],["Opus 4.6 (Claude Code)","58.0%","70.1%","+12.1%"],["GPT-5.3-Codex (Terminus 2)","64.7%","68.5%","+3.8%"],["Gemini 3.1 Pro (Gemini CLI)","61.3%","67.1%","+5.8%"],["GPT-5.4 mini (Codex CLI)","57.8%","66.1%","+8.3%"],["Opus 4.6 (Terminus 2)","62.9%","63.8%","+0.9%"],["Sonnet 4.6 (Claude Code)","51.9%","58.5%","+6.6%"],["Gemini 3 Flash (Gemini CLI)","47.4%","56.9%","+9.4%"],["GPT-5.4 (Terminus 2)","55.1%","54.8%","-0.2%"],["Gemini 3 Flash (Terminus 2)","51.7%","54.2%","+2.5%"],["Sonnet 4.6 (Terminus 2)","48.0%","51.5%","+3.5%"],["GPT-5.4 mini (Terminus 2)","37.8%","36.9%","-0.9%"]];
+const data={};series.forEach(([label,a,b])=>{const [model,tool]=label.slice(0,-1).split(' (');(data[model]??=[]).push([tool,parseFloat(a),parseFloat(b)])});
+const select=el('model');Object.keys(data).forEach(m=>select.add(new Option(m,m)));select.value='Opus 4.6';
+let view=0;
+function chart(){
+ const rows=data[select.value],versions=['2.0','2.1'];
+ const groups=view?versions.map((v,i)=>['Terminal-Bench '+v,...rows.map(x=>[x[0],x[i+1]])]):rows.map(([name,a,b])=>[name,['2.0',a],['2.1',b]]);
+ el('graph').innerHTML=groups.map(([label,a,b])=>{
+ let delta=(view?a[1]-b[1]:b[1]-a[1]).toFixed(1);
+ return '<div class="group"><h3>'+label+'</h3>'+[a,b].map(([name,n],i)=>'<div class="row"><span>'+name+'</span><b>'+n.toFixed(1)+'%</b></div><div class="bar '+(i?'fresh':'old')+'"><i style="width:'+n+'%"></i></div>').join('')+'<p>'+(view?a[0]+' − '+b[0]:'2.1 − 2.0')+'　<strong>'+(delta>0?'+':'')+delta+' 个百分点</strong></p></div>'
+ }).join('')
+}
+select.onchange=chart;tabs('view',i=>{view=i;chart()});
+tabs('trace',i=>{
+ el('log').textContent=['Python ✓　GCC ✓\n目录检查 ×　发现 cmain\nreward = 0　·　2.0','结果一致 ✓　数据库未修改 ✓\n耗时中位数 106 ms > 105 ms\nreward = 0','准备测试依赖 → 网络超时\npytest 未启动\n没有可用的测试报告'][i];
+ el('next').textContent=['先对照题面和旧版断言。功能正确却在目录检查失败，应把它标为评测条件问题，再用新版复核。','先检查执行计划和计时分布，尤其是接近阈值时的波动。重新测量要记录每次结果。','先排查环境和依赖，确认验证器是否启动、奖励文件是否生成。缺失评分应单独记录。'][i]
+});
+</script></html>
