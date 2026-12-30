@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal-Bench 4.1｜和 2.1 差在哪？为什么能只重判、不重跑？ · Learn2LLM</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:#faf9f6;color:#242339;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}main,nav,footer{width:min(100% - 38px,980px);margin:auto}header{background:#faf9f6f5;position:sticky;top:0;z-index:3;border-bottom:1px solid #dedce5}nav,.row,.tabs{display:flex;align-items:center;gap:16px}nav{height:62px;font-size:14px}nav a:first-child{margin-right:auto;font-weight:800;font-size:18px;letter-spacing:-.6px;color:#242339}nav b{color:#6842cb}a{color:#6141bf;text-decoration:none}a:hover{text-decoration:underline}article,footer{max-width:780px;margin:auto}section{margin:62px 0;border-top:1px solid #d8d5df;padding-top:34px}h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.32;letter-spacing:-.035em}h1{font-size:clamp(32px,4vw,51px);margin:13px 0 19px}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:19px}p{color:#45445b}code,pre,.tag,output,.num{font-family:ui-monospace,Menlo,Consolas,monospace}code{font-size:.91em;color:#5934af;overflow-wrap:anywhere}small,.note,footer{font-size:14px;color:#66657a}.tag{color:#6541bc;font-size:13px;letter-spacing:.08em;font-weight:bold}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;padding:58px 0 36px}.hero p{font-size:18px;max-width:530px}.hero svg{width:100%}.box{padding:25px;background:white;border:1px solid #dedce7;border-radius:17px;margin:24px 0;box-shadow:0 5px 0 #24233905}.lab{margin:0;background:#25233b;color:white;border-radius:20px;padding:28px}.lab p,.lab small{color:#d1cde7}.lab .tag{color:#bcabff}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.lab .split>div+div{border-left:1px solid #504e67;padding-left:26px}button,label{cursor:pointer;font:inherit;font-size:14px;font-weight:600}button{border:1px solid #dad6e8;padding:8px 14px;border-radius:9px;background:white;color:#4c4962}button[aria-pressed=true]{background:#6542c5;color:white;border-color:#6542c5}.lab button{background:#36334e;color:white;border-color:#625e7d}.lab button[aria-pressed=true]{background:#d9ceff;color:#2a2051}.tabs{gap:8px;flex-wrap:wrap;margin:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#eeeaff}pre b{color:#bcacff}.ok{color:#83e9c7}.bad{color:#ffac98}.lab output{font-weight:bold;font-size:16px}#reason{font-size:14px;margin:8px 0 0}.row{justify-content:space-between;flex-wrap:wrap}.num{font-size:31px;color:#6440bc;font-weight:bold}input{accent-color:#6744cb;width:17px;height:17px;vertical-align:middle}label{display:block;padding:6px 0}canvas{display:block;width:100%;margin:18px 0}aside{margin:22px 0;padding:16px 20px;background:#ede9fb;border-radius:0 12px 12px 0;border-left:4px solid #704dca}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:9px 5px;border-bottom:1px solid #eae8ee}th{color:#636076;font-weight:500}.bar{height:12px;background:#eeecf5;border-radius:4px;overflow:hidden;margin:5px 0 14px}.bar i{display:block;height:100%;background:#8261d8}.bar:first-of-type i{background:#6042bf}summary{cursor:pointer;color:#6141bf}footer{padding:26px 0 65px;border-top:1px solid #ddd}footer a{display:block;margin-top:10px}#bars{font-size:14px}.ref{font-size:13px;white-space:nowrap}#counts{font-weight:bold;color:#176953}#gridmsg{margin:0}.label{margin-bottom:10px}strong{color:#25233b}
+@media(max-width:730px){.hero,.split{grid-template-columns:1fr}.hero{padding:34px 0 20px;gap:0}.hero svg{max-width:290px;margin:auto}.hero p{font-size:16px}.lab .split>div+div{border:0;border-top:1px solid #504e67;padding:18px 0 0}.lab,.box{padding:17px}nav{gap:12px;font-size:13px}.num{font-size:24px}section{margin:42px 0}pre{font-size:13px}.tabs{gap:6px}button{padding:8px 10px}td,th{font-size:13px}nav a:first-child{font-size:16px}}
+@media print{header{position:static}.box,.lab,svg{break-inside:avoid}*{print-color-adjust:exact}}
+.intro{max-width:820px;margin:42px auto 0}.intro h1{font-size:clamp(29px,4vw,46px)}.intro>p{font-size:18px}.compare{padding:8px 20px 14px;margin:20px 0 0}.compare table{table-layout:fixed}.compare td,.compare th{padding:12px 10px;line-height:1.6}.compare th:first-child{width:18%}.compare thead th{color:#27243c;font-weight:bold}.compare thead th:last-child{color:#603bb9}.compare tbody th{font-weight:600}.compare td[colspan]{text-align:center}.compare tr:last-child>*{border:0}.compare tbody tr:nth-child(-n+3) td:last-child{background:#f3efff}.hero{padding-top:34px}.hero h2{margin:12px 0;font-size:clamp(25px,3vw,36px)}
+@media(max-width:730px){.intro{margin-top:28px}.intro>p{font-size:16px}.compare{padding:6px}.compare td,.compare th{padding:10px 5px}.compare th:first-child{width:22%}.compare td[colspan]{text-align:left}nav{gap:9px}nav a:first-child{font-size:14px}}
+@media(max-width:355px){nav b{display:none}nav{font-size:12px;gap:7px}}
+.intro{max-width:850px}.intro h1 span{display:block;color:#6542c5;font-size:.86em;margin-top:5px}.lab{margin:24px 0}.lab p{margin:10px 0;color:#ddd8f4;font-size:15px}.lab code{color:#c9bafa}.lab label{font-weight:400}.lab input{accent-color:#b7a1ff}.lab h3,h2{margin-top:10px}.lab .row{gap:6px}.shell{background:#171629;border-radius:12px;padding:15px 18px;margin:14px 0}.shell pre{margin:0}.shell .tag{font-size:12px;margin-bottom:8px}.ver{border-top:1px solid #514e6b;margin-top:16px;padding-top:13px}.ver output{display:block}.lab .note{font-size:13px;margin-bottom:0;color:#bdb8d4}.lab button{font-family:inherit}.lab label{display:flex;align-items:center;gap:6px}.lab label input{flex-shrink:0}.compare tbody tr:nth-child(n) td:last-child{background:#f1edff}.compare td,.compare th{vertical-align:top}.box h3{margin-top:0}h3{margin-top:26px}td{vertical-align:top}input[type=range]{width:100%;height:24px;margin:6px 0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9e83fc;outline-offset:2px}.rounds{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}.rounds span{padding:8px 1px;background:#393654;border-radius:8px;text-align:center;font:600 17px/1.5 Menlo,monospace}.rounds span:nth-child(3){background:#d8caff;color:#2a1d4f}.lab .row small{font-size:13px}.bar i{background:#7154bf}.bar.old i{background:#9792af}.bar.fresh i{background:#11836b}#graph{margin-top:19px}#graph .row{font-size:14px;gap:5px}#graph b{font-variant-numeric:tabular-nums}#graph p{margin:6px 0 12px;font-size:14px}.group{margin:18px 0 25px}.group h3{font-size:16px;margin-bottom:7px}.group .bar{margin:3px 0 8px}.num{font-size:24px}select{width:100%;padding:11px 10px;font:inherit;background:#f9f7ff;border-radius:8px;color:#392975;border:1px solid #c9bfeb}summary{line-height:1.6}details{margin-top:14px}details p{margin-top:12px}.mono{font-family:Menlo,monospace}.ref{font-size:13px}.step{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.step button{padding:10px 3px}.step button span{display:block;font-family:Menlo,monospace;font-size:12px}.box .last{margin-bottom:0}.schema{background:#f1eef8;color:#302553;border-radius:10px;padding:16px}.lab #poly{margin-bottom:3px}.intro .lab p{font-size:15px}.lab .tag{letter-spacing:.05em}
+@media(max-width:650px){.intro h1{font-size:clamp(23px,7vw,33px)}.intro h1 span{font-size:.86em}.lab .split{gap:4px}.lab .split>div+div{border:0;padding:0}.lab button{font-size:13px}.lab .tag{font-size:11px}.shell{padding:12px}.shell pre{font-size:12px}.step button{font-size:12px}.compare td,.compare th{font-size:13px}.rounds span{font-size:14px}.lab small{font-size:13px}.box{padding:15px}.box.compare{padding:6px}.schema{font-size:12px;padding:12px}nav{gap:8px}#graph .row{font-size:13px}.intro .lab{margin-top:16px}#graph b{font-size:12px}}
+.intro h1{font-size:clamp(30px,4.5vw,48px)}.intro h1 span{font-size:.79em}.intro>p.note{font-size:14px}.compare tbody tr:nth-child(n) td:last-child{background:#edfaf5}.compare thead th:last-child{color:#14644f}.compare th:first-child{width:16%}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:24px 0 8px}.road button{border:0;text-align:left;background:#ede9f7;border-radius:9px;color:#463b71;padding:13px}.road button[aria-pressed=true]{background:#6440ba;color:#fff}.road b{display:block;font:700 22px/1.6 Menlo,monospace}.road small{font-weight:400;display:block;color:inherit;font-size:13px}.road+div{padding:16px 18px;background:white;border-radius:10px;border:1px solid #e3dfeb;min-height:97px}.road+div p{font-size:15px;margin:0}.row output{font-variant-numeric:tabular-nums}
+.schema{white-space:pre-wrap}.canvas{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:26px}.canvas svg{width:100%;height:auto;display:block}.canvas h3{margin:10px 0}.canvas .tabs{margin:10px 0}.canvas .tabs button{padding:7px 10px}.lab .note{line-height:1.65}.lab p{overflow-wrap:anywhere}.lab .metric{display:flex;justify-content:space-between;align-items:center;gap:10px}.metric output{color:#cdbdff}.formula{font:600 15px/1.7 Menlo,monospace;background:#17162a;color:#d3c6ff;border-radius:9px;padding:13px;margin:8px 0 16px}.lab .tog{gap:8px}.lab .ver{margin-top:12px}.lab .ver p{margin:7px 0 0}.box h3{margin:0 0 12px}.rail{display:flex;height:46px;overflow:hidden;border-radius:8px;gap:2px;margin:15px 0 8px}.rail span{display:grid;place-items:center;color:white;font:600 17px Menlo,monospace}.rail span:first-child{background:#177960}.rail span:nth-child(2){background:#714cc7}.rail span:last-child{background:#646479}.legend{display:flex;flex-wrap:wrap;font-size:13px;gap:10px;margin-bottom:18px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px}.box .big{font-size:26px;line-height:1.45;font-weight:700;color:#5a39af}.box .tabs{margin:12px 0}.box button{font-family:inherit}.warn{color:#ffbf99}td{overflow-wrap:anywhere}.ref{font-size:13px}.box p:last-child{margin-bottom:0}.box #explain{margin-top:10px}#journey{margin:12px 0 0}#journey b{color:#5c38bb}.lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0}.pair h3{margin:6px 0}.lab .pair p{margin:4px 0}.compare code{font-size:.87em}footer a{overflow-wrap:anywhere}
+@media(max-width:650px){.intro h1{font-size:clamp(24px,7vw,32px)}.intro h1 span{font-size:.84em}.road button{padding:8px 5px;text-align:center;font-size:12px}.road b{font-size:16px}.road small{font-size:11px}.road+div{padding:12px}.canvas,.lab .pair{grid-template-columns:1fr;gap:10px}.canvas svg{max-width:290px;margin:auto}.compare th:first-child{width:19%}.intro .compare td,.intro .compare th{padding:9px 4px}.lab .tabs button,.box .tabs button{font-size:13px;padding:7px 8px}.lab .pair>div+div{border-top:1px solid #595374;padding-top:12px}.box .big{font-size:21px}.step button{font-size:12px}nav{gap:9px}}
+#holes .plates{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:center;margin:16px 0}#holes figure{margin:0;padding:12px 4px;background:#f6f4fc;border-radius:12px;font-size:14px}#holes svg{display:block;width:100%;max-width:220px;margin:auto}#holes output{display:block;font-family:inherit;font-weight:bold;color:#106753}#holes .missing{color:#a53a23}#holes #holeWhy{margin:4px 0 10px}#holes .tabs button{flex:1;padding:8px 4px}#holes .fixed .absent{display:none}#holes svg:not(.fixed) .added{display:none}
+@media(max-width:500px){#holes figure,#holes .tabs button{font-size:12px}#holes .tabs{gap:4px}}
+</style>
+<header><nav><a href="https://github.com/jiahe7ay/Learn2LLM"><b>⌘</b> Learn2LLM</a><a href="#compare">对比</a><a href="#cad">真题</a><a href="#grade">判分</a><a href="#stats">复评</a><a href="#rl">训练</a></nav></header>
+<main><div class="intro" id="compare">
+<div class="tag">TERMINAL-BENCH　/　02　 ·　Coding Agentic RL</div>
+<h1>Terminal-Bench 4.1<span>和 2.1 比，交卷后发生了什么？</span></h1>
+<p>在 <a href="https://github.com/jiahe7ay/Learn2LLM/tree/main/coding%20agentic%20RL/benchmark/terminal-bench/2.1">上一篇 2.1 笔记</a>里，Agent 多留了一个编译文件，就可能被旧测试判错。假如几个月后才修好测试，还得让模型从头做一次吗？</p>
+<p><strong>4.1 给出了一个办法。先保存交付文件，再用新验证器重判。</strong>官方沿用了 4.0 的答卷，额外模型推理费用为 0 美元。这个办法有个前提，模型看到的题目和答题条件没有变。<a class="ref" href="#s4">[4]</a></p>
+<div class="road" id="version"><button><b>2.1</b>修订旧题<small>89 题</small></button><button><b>3.0</b>更换题集<small>74 题</small></button><button><b>4.0</b>调整资源<small>66 题</small></button><button><b>4.1</b>更新判卷<small>66 题</small></button></div>
+<div aria-live="polite"><p id="context"></p></div>
+<div class="box compare"><table aria-label="Terminal-Bench 两版对比"><thead><tr><th>对比项</th><th>2.1</th><th>4.1</th></tr></thead><tbody>
+<tr><th>从哪版改来</th><td>修订 2.0 的 28 道题，保留 89 道任务</td><td>沿用 4.0 的 66 道任务，更新验证与复现机制</td></tr>
+<tr><th>任务举例</th><td>编译程序、配置服务、优化 SQLite 查询</td><td>按图重建 CAD 零件、货运调度、推理服务调试</td></tr>
+<tr><th>时间预算</th><td>按题配置，例如 SQL 题给 Agent 15 分钟</td><td>沿用 4.0 的统一 8 小时上限，实际耗时因题而异</td></tr>
+<tr><th>验收对象</th><td>通常在做题环境中检查最终状态，例如目录、数据库和输出文件</td><td>把任务指定的交付物存档，送进独立验证环境</td></tr>
+<tr><th>判分可靠性</th><td>修正依赖变化、资源不足和题面与测试不一致</td><td>纠正误判，隔离提交代码与评分程序，支持旧答卷复评</td></tr>
+<tr><th>运行选择</th><td>按各任务配置准备资源</td><td>完整集 66 题，另有 63 题的纯 CPU 子集</td></tr></tbody></table></div>
+<p class="note">我按两份官方清单的任务名称求交集，89 个与 66 个标识中没有同名项。名称不同仍可能考查相似技能。表中的 28 来自 2.1 正式发布报告。<a href="#s1">[1]</a> <a href="#s3">[3]</a> <a href="#s5">[5]</a></p>
+</div><article>
+<section id="cad"><div class="tag">01　/　FREECAD · 工程制图</div><h2>同一个零件，为什么换种画法就被判错？</h2>
+<p>打开 <a href="#s6">freecad-platform-drawing</a>，Agent 拿到一张标有尺寸的工程图。它得从图里读出直径、半径和角度，写一份 Python 建模脚本，再保存一份能继续编辑的 FreeCAD 零件文件。</p>
+<div class="lab"><div class="tag">实验 01　/　同一张图，两条建模路径</div>
+<div class="canvas"><div>
+<svg viewBox="0 0 300 246" role="img" aria-label="简化圆环平台示意，切换建模方法后最终外形不变">
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#494764" stroke-width=".8" fill="none"/></pattern><linearGradient id="rim"><stop stop-color="#8c76cb"/><stop offset=".43" stop-color="#c1b0ff"/><stop offset="1" stop-color="#8068c4"/></linearGradient></defs>
+<rect width="300" height="246" rx="12" fill="#19182e"/><rect width="300" height="246" rx="12" fill="url(#grid)"/>
+<g stroke="#9b91c1" stroke-width="1" fill="none" stroke-dasharray="5 4"><path d="M150 12V224M20 134H280"/></g>
+<g stroke="#e0d6ff" stroke-width="1.4" stroke-linejoin="round"><path d="M45 137v20a105 42 0 0 0 210 0v-20" fill="url(#rim)"/><ellipse cx="150" cy="137" rx="105" ry="42" fill="#b5a3f4"/>
+<path d="M80 87v48a70 29 0 0 0 140 0V87" fill="url(#rim)"/><ellipse cx="150" cy="87" rx="70" ry="29" fill="#dcd3ff"/><ellipse cx="150" cy="87" rx="49" ry="19" fill="#55477f"/>
+<path d="M102 90Q150 72 198 90" fill="none" stroke="#9a8acb"/>
+<path d="M141 117v21l18 1v-22" fill="#564871"/></g>
+<g stroke="#7ce1c2" fill="none"><path d="M80 74V35M220 74V35M80 42H220M87 38l-7 4 7 4m126-8 7 4-7 4"/><path d="M226 84h44m-13 0v51m-30 0h43m-17-44 4-7 4 7m-8 37 4 7 4-7"/></g>
+<g fill="#97f4d6" font-family="Menlo,monospace" font-size="12" text-anchor="middle"><text x="150" y="34">Ø D</text><text x="270" y="112">H</text><text id="shapeLabel" x="150" y="226">Sketch → Pad</text></g></svg>
+</div><div><h3>选一种建模方式</h3>
+<div class="tabs" id="build"><button>草图拉伸</button><button>三维基本体</button></div>
+<p id="tech"></p><div class="tabs" id="judge"><button>4.0 验证器</button><button>4.1 验证器</button></div>
+<div aria-live="polite"><output id="decision"></output><p id="why"></p></div></div></div>
+<p class="note">简化示意图，未复刻原题尺寸。假设两份提交的结构、尺寸和脚本重建都正确，只观察官方报告指出的建模路径误判。试着固定“三维基本体”，再切换版本。</p></div>
+<p>4.0 的验证器假设零件来自二维草图拉伸，可能拒绝直接使用原生三维基本体的正确解。4.1 接受这条替代路径，仍要求文档中恰好有一个符合要求的 PartDesign Body，最终生成单一实体。只有一个固定外壳、缺少可编辑建模过程的文件，依旧无法过关。<a class="ref" href="#s4">[4]</a></p>
+<aside>和 2.1 的编译题放在一起看，两次误判都来自验证器额外加上的限制。用户要一份源文件，旧测试却要求目录里也只能有这份文件。用户要符合图纸的参数化零件，旧验证器却预设了建模路径。</aside>
+</section>
+<section id="grade"><div class="tag">02　/　从保存文件到独立验收</div><h2>3D 零件文件已经交了，为什么还要再跑脚本？</h2>
+<p>这道题要交两个文件。<code>part.FCStd</code> 是用 FreeCAD 打开的 <strong>3D 零件文件</strong>，用来看做出来的零件。<code>build_part.py</code> 是生成它的 <strong>Python 脚本</strong>，用来重新做出这个零件。</p>
+<p>举个简化的例子。图纸要求一块底板的四个角各有一个孔。Agent 跑完脚本，发现右下角少打了一个孔。它直接在 FreeCAD 里把孔补上，保存了零件，却忘了改脚本。</p>
+<div class="box" id="holes"><h3>再跑一次脚本，第四个孔还在吗？</h3>
+<div id="repair" class="tabs"><button>只在零件上补孔</button><button>也把补孔写进脚本</button></div>
+<div aria-live="polite"><div class="plates"><figure><figcaption>Agent 提交的零件</figcaption>
+<svg viewBox="0 0 210 128" aria-hidden="true" class="fixed">
+<rect x="20" y="20" width="170" height="98" rx="14" fill="#7962bd"/>
+<rect x="20" y="12" width="170" height="98" rx="14" fill="#d7cefb" stroke="#7962bd" stroke-width="2"/>
+<g fill="#51417b" stroke="white" stroke-width="2"><circle cx="48" cy="39" r="12"/><circle cx="162" cy="39" r="12"/><circle cx="48" cy="83" r="12"/><circle class="added" cx="162" cy="83" r="12"/></g>
+<g class="absent" stroke="#ba462b" stroke-width="2.4"><circle cx="162" cy="83" r="16" stroke-dasharray="4 3" fill="#ffe4d7"/><path d="M156 77l12 12m0-12l-12 12"/></g></svg>
+<output>✓ 4 个孔，符合图纸</output></figure><figure><figcaption>脚本重新生成的零件</figcaption>
+<svg viewBox="0 0 210 128" aria-hidden="true" id="replayPart">
+<rect x="20" y="20" width="170" height="98" rx="14" fill="#7962bd"/>
+<rect x="20" y="12" width="170" height="98" rx="14" fill="#d7cefb" stroke="#7962bd" stroke-width="2"/>
+<g fill="#51417b" stroke="white" stroke-width="2"><circle cx="48" cy="39" r="12"/><circle cx="162" cy="39" r="12"/><circle cx="48" cy="83" r="12"/><circle class="added" cx="162" cy="83" r="12"/></g>
+<g class="absent" stroke="#ba462b" stroke-width="2.4"><circle cx="162" cy="83" r="16" stroke-dasharray="4 3" fill="#ffe4d7"/><path d="M156 77l12 12m0-12l-12 12"/></g></svg>
+<output id="holeCount"></output></figure></div><p id="holeWhy"></p></div>
+<small>四孔底板是教学示意。假设漏孔会让尺寸检查不达标，其他检查均通过。</small></div>
+<p><strong>打开交来的文件，只能看出这一次做对了没有。重新运行脚本，才能知道下次能不能做出来。</strong> 验证器会在一个没有原始 3D 零件文件的环境里运行脚本。这里只需要执行已有代码，无需让大语言模型重新读图、写代码。</p>
+<div class="box"><h3>跟踪一次 FreeCAD 交卷</h3>
+<div class="step" id="flow"><button><span>01</span>做题</button><button><span>02</span>存档</button><button><span>03</span>重建</button><button><span>04</span>判分</button></div>
+<div aria-live="polite"><pre class="schema" id="flowcode"></pre><p id="journey"></p></div></div>
+<p>验证器分别检查提交的零件和重新生成的零件。每个零件都有两个分数，几何相似度和图纸规格一致性。取两者中较小的一个，要求至少为 <strong>0.90</strong>。再加上交付文件检查，三项必须全部通过。<a class="ref" href="#s6">[6]</a></p>
+<div class="lab"><div class="tag">实验 02　/　模拟 FreeCAD 判分</div><h3>交来的零件和脚本生成的零件各算一次</h3>
+<label class="tog"><input type="checkbox" id="files" checked> 脚本与 3D 零件文件齐全，符合文件要求</label>
+<div class="pair" id="metrics"></div>
+<div class="tabs" id="preset"><button>重建差一点</button><button>刚好达标</button><button>外形对，尺寸错</button><button>缺文件</button></div>
+<div class="ver" aria-live="polite"><output id="reward"></output><p id="reason"></p></div>
+<small>阈值和全通过规则来自 4.1 源码。滑块分数为模拟输入，假设其余结构检查通过。页面不运行 FreeCAD。</small></div>
+
+</section>
+<section id="stats"><div class="tag">03　/　11,550 次历史尝试</div><h2>重新判卷，到底改了多少成绩？</h2>
+<p>4.0 榜单原先的模型推理成本合计约 11.6 万美元。4.1 用保存的交付物重新判卷，新增的模型推理费用为 0 美元。这里统计的是一次次独立尝试（trial）。同一道题由不同系统多次作答，会留下多条记录。<a class="ref" href="#s4">[4]</a></p>
+<div class="box"><h3>从初步变化到最终采纳</h3>
+<div class="rail" aria-label="初步变分 162 次，其中 89 次由失败改为通过，45 次由通过改为失败，28 次保留原分"><span style="flex:89">89</span><span style="flex:45">45</span><span style="flex:28">28</span></div>
+<div class="legend"><span style="--c:#177960">原来误拒</span><span style="--c:#714cc7">原来误放</span><span style="--c:#646479">测量差异</span></div>
+<div class="tabs" id="stat"><button>初步变分</button><button>最终改分</button><button>净增通过</button></div>
+<div aria-live="polite"><output class="big" id="number"></output><p id="explain"></p></div>
+<small>上方色条只展示初步变分的 162 次。下方比率按榜单全部 11,550 次尝试计算。报错、缺少产物或无法复评的记录沿用原分。</small></div>
+<p>35 个参评系统更新后的分数，都落在各自 4.0 成绩原先报告的 95% 置信区间内。整体分数变动有限，但对具体一份合格的 CAD 作业来说，从误判失败变成通过，恰好差了整道题的奖励。</p>
+</section>
+<section><div class="tag">04　/　验证器为什么要隔离？</div><h2>谁来运行答案，谁来决定得分？</h2>
+<p>4.0 有 44 道任务需要在验收时执行 Agent 写的代码。即使把答题和验收拆进不同容器，验证器一旦开始执行提交的脚本，仍得区分哪些文件能读、哪些结果能写、谁有权给分。</p>
+<div class="box"><h3>沿着同一份脚本，看两层隔离</h3><div class="tabs" id="layer"><button>隔离答题环境</button><button>隔离提交代码</button></div>
+<div aria-live="polite"><pre class="schema" id="boundary"></pre><p id="isolation"></p></div></div>
+<p>第一层从 3.0 引入，让保存和重判成为可能。4.1 进一步用 RewardKit 的 <code>Worker</code> 统一处理需要执行提交代码的任务。官方指出，许多担忧来自审计发现的潜在风险，并没有在榜单上普遍观察到。那 45 次误放也不能直接解释成 45 次故意作弊。<a class="ref" href="#s2">[2]</a> <a class="ref" href="#s4">[4]</a></p>
+</section>
+<section id="rl"><div class="tag">05　/　CODING AGENTIC RL</div><h2>评测规则变了，旧轨迹还能用吗？</h2>
+<p>从 3.0 起，团队把 Terminal-Bench 作为持续维护的基准。按 4.0 发布说明里的版本规则，判断能否沿用结果，先看变化发生在交卷之前还是之后。</p>
+<div class="box"><h3>选一项实验变更</h3><div class="tabs" id="change"><button>增加答题时间</button><button>修正评分条件</button><button>只改说明文档</button></div>
+<div aria-live="polite"><output class="big" id="action"></output><p id="advice"></p></div></div>
+<p>做自己的训练实验时，我会给每条轨迹保存任务版本、模型与工具配置、资源预算、交付文件和验证器版本。若测量结果不稳定，先对同一份交付物重复评分，分清是模型做出了不同选择，还是同一答案被打出了不同分数。</p>
+<aside><strong>比较 2.1 和 4.1 时，不要直接相减两个榜单分数。</strong> 题目、预算、验收方式都变了。要研究评分变化，固定 4.0 的答卷比较两版验证器。要研究 Agent 是否进步，固定同一版任务和运行条件，再比较不同 Agent。官方评测题与训练数据应分开。</aside>
+</section></article></main>
+<footer><h3>原始材料与复算入口</h3>
+<a id="s1" href="https://www.tbench.ai/news/terminal-bench-2-1">[1] 2.1 发布报告 · 89 道任务与 28 道修订 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench-2-1/blob/main/tasks/dataset.toml">2.1 任务清单 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench-2-1/blob/main/tasks/query-optimize/task.toml">2.1 SQL 题 · 资源和时间配置 ↗</a>
+<a id="s2" href="https://www.tbench.ai/news/terminal-bench-3-0">[2] 3.0 发布报告 · 新任务与独立验证容器 ↗</a>
+<a id="s3" href="https://www.tbench.ai/news/terminal-bench-4-0">[3] 4.0 发布报告 · 资源校准、移除任务与版本规则 ↗</a>
+<a id="s4" href="https://www.tbench.ai/news/terminal-bench-4-1">[4] 4.1 发布报告 · 复评数据与 FreeCAD 误判案例 ↗</a>
+<a id="s5" href="https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0">[5] v4.1.0 发布记录 · 完整集与 CPU 子集 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench/blob/v4.1.0/tasks/dataset.toml">4.1 任务清单 · 对比两份清单的 tasks.name 字段 ↗</a>
+<a id="s6" href="https://github.com/harbor-framework/terminal-bench/tree/v4.1.0/tasks/freecad-platform-drawing">[6] FreeCAD 真题 · 指令、配置与评分说明 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench/blob/v4.1.0/tasks/freecad-platform-drawing/tests/criteria/checks.py">评分源码 · 交付检查、重放与 0.90 阈值 ↗</a>
+<a href="https://github.com/harbor-framework/terminal-bench/blob/v4.1.0/tasks/freecad-platform-drawing/tests/criteria/reward.toml">RewardKit 配置 · all-pass ↗</a>
+<a href="https://github.com/jiahe7ay/Learn2LLM/tree/main/coding%20agentic%20RL/benchmark/terminal-bench/2.1">← 上一篇　Terminal-Bench 2.1 · 程序跑对了，为什么还得 0 分？</a>
+</footer>
+<script>
+const el=id=>document.getElementById(id);
+function tabs(id,fn,initial=0){
+ const buttons=[...el(id).querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(i)});
+ buttons[initial].click()
+}
+tabs('version',i=>el('context').textContent=[
+'2026 年 5 月 6 日 · 修正 2.0 的外部依赖、资源限制和验收条件。任务仍是原先的 89 道。',
+'2026 年 7 月 30 日 · 推出覆盖 7 个领域的 74 道任务。答题容器和验证容器分开，交付文件可以存档。',
+'2026 年 8 月 28 日 · 移除 8 道任务、修复 19 道，并把答题上限统一为 8 小时。答题条件改变，必须重新跑 Agent。',
+'2026 年 11 月 9 日 · 沿用 4.0 的 66 道任务，修正验证器。只要保存了完整答卷，就可以用新规则重新评分。'
+][i],3);
+let build=1,judge=0;
+function cad(){
+ const ok=judge||!build;
+ el('shapeLabel').textContent=build?'3D primitive → Cut':'Sketch → Pad';
+ el('tech').textContent=build?'直接添加参数化圆柱等基本体，再切出孔槽。':'先画二维轮廓，拉伸成实体，再加工孔槽。';
+ el('decision').className=ok?'ok':'bad';el('decision').textContent=ok?'✓ 示例通过 · 1 分':'× 示例误拒 · 0 分';
+ el('why').textContent=!ok?'旧验证器依赖草图路径，可能漏认基本体上的有效尺寸。':build?'新验证器可以从基本体识别符合图纸要求的特征。':'这种建模路径在两版验证器中都能被识别。'
+}
+tabs('build',i=>{build=i;cad()},1);tabs('judge',i=>{judge=i;cad()});
+tabs('repair',i=>{
+ el('replayPart').classList.toggle('fixed',!!i);
+ el('holeCount').className=i?'':'missing';
+ el('holeCount').textContent=i?'✓ 4 个孔，符合图纸':'× 3 个孔，少了右下角';
+ el('holeWhy').textContent=i?'脚本里也有了打第四个孔的步骤。即使拿走原来的零件文件，重新生成的底板也有四个孔。两次检查都通过，示例得 1 分。':'手动补的孔只保存在 part.FCStd 里。脚本仍然只打三个孔，所以第一次检查通过，重新生成后检查失败，示例得 0 分。';
+});
+tabs('flow',i=>{
+ el('flowcode').textContent=['工程图 PNG → FreeCAD + Python','/app/build_part.py\n/app/part.FCStd','独立 Worker → 执行 build_part.py\n              → 新的 part.FCStd','文件齐全 + 原零件达标 + 重新生成的零件达标'][i];
+ el('journey').textContent=['Agent 从图纸读取尺寸并编写脚本。该题可用 2 个 CPU 核心和 4 GB 内存，答题上限 8 小时。','Harbor 按 task.toml 存下这两个交付文件。之后的验证器不必依赖原来那个交互式会话。','验证器在一个没有原始 3D 零件文件的环境里运行 build_part.py，检查它能否独立生成符合图纸要求的零件。','评分程序检查交来的零件和脚本重新生成的零件，两边都过线才给 1 分。独立验收还有自己的 600 秒时限。'][i]
+},1);
+el('metrics').innerHTML=['交来的零件','脚本重新生成的零件'].map((name,i)=>'<div><h3>'+name+'</h3>'+['几何相似度','规格一致性'].map((s,j)=>{let k=2*i+j;return '<label class="metric" for="m'+k+'">'+s+'<output id="v'+k+'"></output></label><input type="range" aria-label="'+name+s+'" id="m'+k+'" min="50" max="100" step="1">'}).join('')+'<div class="formula" id="min'+i+'"></div></div>').join('');
+const sliders=[...document.querySelectorAll('#metrics input')];
+function grade(){
+ const x=sliders.map((s,k)=>{let n=Number(s.value);el('v'+k).textContent=(n/100).toFixed(2);s.setAttribute('aria-valuetext',(n/100).toFixed(2));return n});
+ const fail=[];
+ for(let i=0;i<2;i++){
+ let m=Math.min(x[i*2],x[i*2+1]);el('min'+i).textContent='min = '+(m/100).toFixed(2)+(m>=90?'  ✓':'  ×');el('min'+i).style.color=m>=90?'#83e9c7':'#ffac98';if(m<90)fail.push(i?'重新生成的零件':'交来的零件')
+ }
+ const files=el('files').checked,ok=files&&!fail.length;
+ el('reward').className=ok?'ok':'bad';el('reward').textContent='模拟奖励　'+Number(ok)+' / 1';
+ el('reason').textContent=!files?'缺少必要文件，交付检查失败。上方保留的模拟分数不参与判定。':ok?'两份零件都达到 0.90，且交付文件完整。':fail.join('和')+'低于 0.90。另一项分数再高，也无法抵消这项差距。';
+}
+tabs('preset',i=>{sliders.forEach((s,k)=>s.value=[[98,96,97,89],[94,90,90,94],[99,76,99,76],[99,99,99,99]][i][k]);el('files').checked=i!==3;grade()});
+[...sliders,el('files')].forEach(s=>s.oninput=()=>{document.querySelectorAll('#preset button').forEach(b=>b.setAttribute('aria-pressed','false'));grade()});
+tabs('stat',i=>{
+ el('number').textContent=['162 / 11,550 ≈ 1.40%','134 / 11,550 ≈ 1.16%','89 − 45 = 44 次'][i];
+ el('explain').textContent=['第一次比较得到 162 次结果变化。人工复核发现，其中 28 次是测量差异，保留旧分。','89 次从失败转为通过，45 次从通过转为失败。一共改了 134 次成绩。','新增通过 89 次，同时减少 45 次。净增 44 次只表示加减后的数量，不是 44 道新题，也不代表每个系统都提高了。'][i]
+},1);
+tabs('layer',i=>{
+ el('boundary').textContent=['答题容器 → 指定交付文件 → 独立验证容器','受限进程运行提交代码 → 产生结果\n可信评分程序检查结果 → 记录奖励'][i];
+ el('isolation').textContent=['验证器只接收任务约定的交付物。以 FreeCAD 为例，模型会话和临时调试文件不用随作业一起搬过去。','Harbor 先清理危险链接和权限。Worker 用低权限进程执行提交，限制对测试与评分文件的访问，结束时清理残留进程。可信程序负责评分。'][i]
+});
+tabs('change',i=>{
+ el('action').textContent=['重跑 Agent · 主版本','重新判卷 · 次版本','沿用结果 · 补丁版本'][i];
+ el('advice').textContent=['时间更长时，Agent 可能做出额外尝试。拿原有答卷重新打分，看不到新预算的效果。','原指令、数据和答题资源都没变。若交付物完整，可以把同一份答卷交给新验证器，保留新旧两份评分方便审计。','仅更正维护文档中的文字，不影响 Agent 看到的任务，也不改变验证逻辑。若改的是给模型看的指令，就需要重新答题。'][i]
+});
+</script></html>
