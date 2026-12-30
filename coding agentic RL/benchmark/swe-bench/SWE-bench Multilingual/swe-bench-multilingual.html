@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWE-bench Multilingual｜和 Pro 都有多种语言，区别在哪？ · Learn2LLM</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:#faf9f6;color:#242339;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}main,nav,footer{width:min(100% - 38px,980px);margin:auto}header{background:#faf9f6f5;position:sticky;top:0;z-index:3;border-bottom:1px solid #dedce5}nav,.row,.tabs{display:flex;align-items:center;gap:16px}nav{height:62px;font-size:14px}nav a:first-child{margin-right:auto;font-weight:800;font-size:18px;letter-spacing:-.6px;color:#242339}nav b{color:#6842cb}a{color:#6141bf;text-decoration:none}a:hover{text-decoration:underline}article,footer{max-width:780px;margin:auto}section{margin:62px 0;border-top:1px solid #d8d5df;padding-top:34px}h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.32;letter-spacing:-.035em}h1{font-size:clamp(32px,4vw,51px);margin:13px 0 19px}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:19px}p{color:#45445b}code,pre,.tag,output,.num{font-family:ui-monospace,Menlo,Consolas,monospace}code{font-size:.91em;color:#5934af;overflow-wrap:anywhere}small,.note,footer{font-size:14px;color:#66657a}.tag{color:#6541bc;font-size:13px;letter-spacing:.08em;font-weight:bold}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;padding:58px 0 36px}.hero p{font-size:18px;max-width:530px}.hero svg{width:100%}.box{padding:25px;background:white;border:1px solid #dedce7;border-radius:17px;margin:24px 0;box-shadow:0 5px 0 #24233905}.lab{margin:0;background:#25233b;color:white;border-radius:20px;padding:28px}.lab p,.lab small{color:#d1cde7}.lab .tag{color:#bcabff}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.lab .split>div+div{border-left:1px solid #504e67;padding-left:26px}button,label{cursor:pointer;font:inherit;font-size:14px;font-weight:600}button{border:1px solid #dad6e8;padding:8px 14px;border-radius:9px;background:white;color:#4c4962}button[aria-pressed=true]{background:#6542c5;color:white;border-color:#6542c5}.lab button{background:#36334e;color:white;border-color:#625e7d}.lab button[aria-pressed=true]{background:#d9ceff;color:#2a2051}.tabs{gap:8px;flex-wrap:wrap;margin:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;color:#eeeaff}pre b{color:#bcacff}.ok{color:#83e9c7}.bad{color:#ffac98}.lab output{font-weight:bold;font-size:16px}#reason{font-size:14px;margin:8px 0 0}.row{justify-content:space-between;flex-wrap:wrap}.num{font-size:31px;color:#6440bc;font-weight:bold}input{accent-color:#6744cb;width:17px;height:17px;vertical-align:middle}label{display:block;padding:6px 0}canvas{display:block;width:100%;margin:18px 0}aside{margin:22px 0;padding:16px 20px;background:#ede9fb;border-radius:0 12px 12px 0;border-left:4px solid #704dca}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:9px 5px;border-bottom:1px solid #eae8ee}th{color:#636076;font-weight:500}.bar{height:12px;background:#eeecf5;border-radius:4px;overflow:hidden;margin:5px 0 14px}.bar i{display:block;height:100%;background:#8261d8}.bar:first-of-type i{background:#6042bf}summary{cursor:pointer;color:#6141bf}footer{padding:26px 0 65px;border-top:1px solid #ddd}footer a{display:block;margin-top:10px}#bars{font-size:14px}.ref{font-size:13px;white-space:nowrap}#counts{font-weight:bold;color:#176953}#gridmsg{margin:0}.label{margin-bottom:10px}strong{color:#25233b}
+@media(max-width:730px){.hero,.split{grid-template-columns:1fr}.hero{padding:34px 0 20px;gap:0}.hero svg{max-width:290px;margin:auto}.hero p{font-size:16px}.lab .split>div+div{border:0;border-top:1px solid #504e67;padding:18px 0 0}.lab,.box{padding:17px}nav{gap:12px;font-size:13px}.num{font-size:24px}section{margin:42px 0}pre{font-size:13px}.tabs{gap:6px}button{padding:8px 10px}td,th{font-size:13px}nav a:first-child{font-size:16px}}
+@media print{header{position:static}.box,.lab,svg{break-inside:avoid}*{print-color-adjust:exact}}
+.intro{max-width:820px;margin:42px auto 0}.intro h1{font-size:clamp(29px,4vw,46px)}.intro>p{font-size:18px}.compare{padding:8px 20px 14px;margin:20px 0 0}.compare table{table-layout:fixed}.compare td,.compare th{padding:12px 10px;line-height:1.6}.compare th:first-child{width:18%}.compare thead th{color:#27243c;font-weight:bold}.compare thead th:last-child{color:#603bb9}.compare tbody th{font-weight:600}.compare td[colspan]{text-align:center}.compare tr:last-child>*{border:0}.compare tbody tr:nth-child(-n+3) td:last-child{background:#f3efff}.hero{padding-top:34px}.hero h2{margin:12px 0;font-size:clamp(25px,3vw,36px)}
+@media(max-width:730px){.intro{margin-top:28px}.intro>p{font-size:16px}.compare{padding:6px}.compare td,.compare th{padding:10px 5px}.compare th:first-child{width:22%}.compare td[colspan]{text-align:left}nav{gap:9px}nav a:first-child{font-size:14px}}
+@media(max-width:355px){nav b{display:none}nav{font-size:12px;gap:7px}}
+.intro{max-width:890px}.intro h1{margin-top:10px}.intro h1 span{color:#6542c5}.tree{display:grid;grid-template-columns:1fr 46px 1fr;align-items:stretch;gap:6px;margin:24px 0 12px}.tree>div{padding:16px 20px;background:#eeebf8;border-radius:14px;line-height:1.55}.tree b{display:block;font-size:19px}.tree .new{background:#dff3eb;color:#105945}.tree .arrow{padding:0;align-self:center;text-align:center;background:none;color:#704ec7;font-size:25px}.tree small{display:block;color:inherit}.tree .source{background:#efeeec}.compare th:first-child{width:15%}.compare td{vertical-align:top}.compare tbody tr:nth-child(n) td:last-child{background:#f0f9f5}.compare thead th:last-child{color:#126650}.compare td,.compare th{font-size:14px;padding:12px 9px}.compare tbody tr:last-child td{background:white;text-align:left}.lab{margin:24px 0}.lab h3{margin-top:8px}.lab code{color:#cbbfff}.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 15px}.topics span{border:1px solid #68657d;border-radius:9px;background:#393650;padding:10px 0;text-align:center;font-size:14px;line-height:1.6}.topics b{display:block;color:white;font:600 18px/1.5 Menlo,monospace}.topics.good span{background:#174d47;border-color:#428479}.topics.wrong span{background:#603844;border-color:#af6e72}.lab label{font-weight:400}.lab output{display:block}.lab input{accent-color:#bcabff}.lab .row{gap:6px}.lab .tabs{margin:10px 0}.lab .note{margin:8px 0 0}.bar{height:16px}.bar i{display:block}.bar i.pro{background:#198168}.stat{margin-top:16px}.stat b{font-size:17px}.stack{display:flex;overflow:hidden;border-radius:6px;margin:16px 0}.stack span{font:600 15px/44px Menlo,monospace;text-align:center;color:#fff}.stack span:nth-child(1){background:#6949c9}.stack span:nth-child(2){background:#147762}.stack span:nth-child(3){background:#53516a}summary{font-weight:bold}details{padding:10px 0}details p{margin:12px 0 0}li{margin-bottom:9px}footer{overflow-wrap:anywhere}.sourceLink{font-size:13px;white-space:nowrap}#cases{scroll-margin-top:8px}h3{margin-top:26px}.box h3{margin-top:0}.count{color:#125f50;font-weight:700}.lab hr{border:0;border-top:1px solid #534e70;margin:20px 0}.lab p:last-child{margin-bottom:0}
+@media(max-width:680px){.tree{grid-template-columns:1fr 20px 1fr;gap:3px}.tree>div{padding:11px 9px}.tree b{font-size:14px}.tree small{font-size:12px}.tree .arrow{font-size:18px}.compare th:first-child{width:auto}.compare tr{display:grid;grid-template-columns:1fr 1fr 1fr}.compare th,.compare td{padding:8px 5px;font-size:13px}.compare th:first-child{grid-column:1/-1;border:0;font-weight:700;color:#30284d;padding-bottom:4px}.compare thead th:first-child{display:none}.compare td[colspan]{grid-column:1/-1}.compare table,.compare tbody,.compare thead{display:block}.topics span{font-size:12px}.topics b{font-size:15px}.topics{gap:4px}.lab button{font-size:13px;padding:7px 9px}.lab .tag{font-size:12px}.lab .row{display:block}.lab label{font-size:13px}.lab h3{font-size:18px}.intro h1{font-size:clamp(24px,7vw,32px)}}
+.intro{max-width:880px}.intro h1{font-size:clamp(24px,4.6vw,46px)}.intro h1 span{display:block;font-size:.82em;margin-top:6px}.intro .note{font-size:14px}.compare table{display:table}.compare tbody{display:table-row-group}.compare thead{display:table-header-group}.compare table tr{display:table-row}.compare table tr th:first-child{width:17%;display:table-cell}.compare tbody tr td:nth-child(2){background:#f5f2ff}.compare thead th:nth-child(2){color:#6744cb}.compare tbody tr:last-child td:last-child{background:#f0f9f5}
+h2{margin-top:10px}h3 code{font-size:.9em}.map{display:grid;grid-template-columns:6fr 3fr 2fr;gap:4px;margin:22px 0 8px}.map>div{padding:18px;background:#ede7ff;border-radius:14px 3px 3px 14px;color:#50339d}.map>div:nth-child(2){background:#323047;border-radius:3px;color:white}.map>div:last-child{background:#d8f1e9;color:#126650;border-radius:3px 14px 14px 3px}.map b{font-size:14px}.map ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:7px}.map li{padding:3px 10px;border-radius:7px;background:#ffffffa8;margin:0;font:600 14px/1.6 Menlo,monospace}.map>div:nth-child(2) li{background:#ffffff20}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.pair>div{padding:14px 10px;background:#37344f;border-radius:10px;min-width:0}.pair b{display:block;font:600 24px/1.6 Menlo,monospace;color:#fff}.pair code{font-size:14px}.lab p{font-size:15px;margin:8px 0}.lab output{font-size:16px}.lab .tag{letter-spacing:.05em}.bars{max-height:330px;overflow:auto;margin-top:14px;padding-right:8px}.item{margin:12px 0;font-size:14px}.item .row{gap:4px}.item .row b{font-size:13px}.track{height:9px;border-radius:3px;background:#efedf5;margin:4px 0}.track i{display:block;background:#7150c9;height:100%;border-radius:3px}.teal i{background:#15806b}.rates button{display:grid;grid-template-columns:68px 1fr 102px;align-items:center;gap:12px;width:100%;border:0;text-align:left;margin:2px 0;padding:7px 10px;font-size:14px}.rates button[aria-pressed=true]{background:#ede7ff;color:#423180}.rates button span:last-child{text-align:right;font-weight:500}.rates .track{background:#e2dfeb}.rates .track i{background:#16806c}.rates button:hover{outline:1px solid #7961bf}.rates button[aria-pressed=true] i{background:#6844cc}#detail{border-top:1px solid #dedce7;margin-top:16px;padding-top:16px}#detail p{margin-bottom:5px}.note a{font-size:inherit}summary{line-height:1.6}td{vertical-align:top}.lab .tabs{margin:12px 0}#scale{font-weight:600;color:#45405f}.links a{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #b69cff;outline-offset:2px}
+@media(max-width:660px){.map{grid-template-columns:1fr}.map>div,.map>div:last-child{padding:10px 12px;border-radius:8px}.map ul{margin-top:4px;gap:4px}.map li{font-size:12px;padding:2px 7px}.compare td,.compare th{padding:8px 4px;font-size:13px}.compare th:nth-child(2){font-size:12px}.compare tr th:first-child{width:17%}.pair b{font-size:17px}.pair code{font-size:12px}.rates button{grid-template-columns:48px 1fr 89px;font-size:12px;gap:6px;padding:9px 4px}.lab .tabs button{font-size:12px}.intro>p{font-size:16px}.intro h1{font-size:clamp(21px,6.45vw,33px)}.intro h1 span{font-size:.89em}nav{gap:8px}.box{padding:14px}}
+</style>
+<header><nav><a href="https://github.com/jiahe7ay/Learn2LLM"><b>⌘</b> Learn2LLM</a><a href="#compare">对比</a><a href="#case">真题</a><a href="#repo">仓库</a><a href="#rate">成绩</a><a href="#choose">选用</a></nav></header>
+<main><div class="intro" id="compare">
+<div class="tag">BENCHMARK　/　05　 ·　Coding Agentic RL</div>
+<h1>SWE-bench Multilingual<span>Pro 也有多种语言，区别在哪？</span></h1>
+<p>假设你的 Agent 已经会修 Python 项目。换到 Java、Rust 或 C++，它还能找到入口、编译项目、跑对测试吗？<strong>Multilingual 重点看跨编程语言的表现。Pro 更关注一连串相互依赖的改动能否一起完成。</strong></p>
+<div class="map" aria-label="两个题集的主要编程语言重叠范围">
+<div><b>仅 Multilingual · 6 种</b><ul><li>C</li><li>C++</li><li>Java</li><li>PHP</li><li>Ruby</li><li>Rust</li></ul></div>
+<div><b>两版都有 · 3 种</b><ul><li>Go</li><li>JavaScript</li><li>TypeScript</li></ul></div>
+<div><b>仅 Pro · 1 种</b><ul><li>Python</li></ul></div></div>
+<p class="note">按两版官方列出的主要编程语言归类。Multilingual 里的“多语言”指代码所用的编程语言。它也与另一个项目 <a href="https://multi-swe-bench.github.io/">Multi-SWE-bench</a> 分开发布。</p>
+<div class="box compare"><table aria-label="Multilingual 和 Pro 对比"><thead><tr><th>对比项</th><th>Multilingual</th><th>Pro</th></tr></thead><tbody>
+<tr><th>选题重点</th><td>让不同语言和项目都占一定份额</td><td>侧重需要多步推理、协调多处修改的工程任务</td></tr>
+<tr><th>公开规模</th><td>300 题，按题号统计有 41 个仓库</td><td>V2 公开集 642 题，11 个仓库</td></tr>
+<tr><th>题目来源</th><td>真实 Issue 和解决它的 PR，人工筛查题面与测试</td><td>从相邻提交中提取任务，工程师整理需求和接口说明</td></tr>
+<tr><th>模型输入</th><td>原始问题描述和修复前的仓库</td><td>修改前的仓库、整理后的任务描述、验收要求及适用的接口说明</td></tr>
+<tr><th>评测方式</th><td>沿用 SWE-bench 评测框架，为不同项目配置构建与测试命令</td><td>V2 固定协议限制答题联网，将提交的补丁放到干净环境中复评</td></tr>
+<tr><th>如何得分</th><td>目标测试转绿，指定回归测试继续通过</td><td>同样由测试判分，整题通过才记 1 分</td></tr>
+</tbody></table></div>
+<p class="note">本文比较公开可复现的任务。Pro 论文的 1,865 题还包括留出集和商业集。Multilingual 官方简介写 42 个仓库，<a href="#count">明细复算为 41 个</a>。资料见 <a href="#s1">[1]</a> <a href="#s3">[3]</a> <a href="#s4">[4]</a>。</p>
+</div>
+<article>
+<section id="case"><div class="tag">01　/　APACHE DRUID · JAVA</div>
+<h2>加一个幂运算，为什么要改缓存？</h2>
+<p>Apache Druid 能对查询结果做加减乘除。<a href="https://github.com/apache/druid/pull/13704/files">第 13704 号 PR</a> 增加了幂运算 <code>pow</code>。看起来，只需让 Java 调用 <code>Math.pow(lhs, rhs)</code>。但在这个项目里，同一个运算还要回答另一个问题，交换左右两个参数，能不能复用缓存？</p>
+<div class="lab"><div class="tag">实验 01　/　交换操作数</div><h3>两次计算能共用一个缓存键吗？</h3>
+<div class="tabs" id="op"><button>加法 +</button><button>幂运算 pow</button></div>
+<div class="tabs" id="pair"><button>2 和 3</button><button>2 和 4</button><button>3 和 4</button></div>
+<div class="tabs" id="policy"><button>忽略顺序</button><button>保留顺序</button></div>
+<div aria-live="polite"><div class="pair"><div><small>第一次请求</small><b id="a"></b><code id="ka"></code></div><div><small>交换参数后</small><b id="b"></b><code id="kb"></code></div></div><output id="verdict"></output><p id="why"></p></div>
+<small>教学模拟。上方显示两次独立计算的正确值。缓存键简写成运算名和数字，真实实现还会编码字段等信息。</small></div>
+<p>试试 2 和 4。两个方向恰好都得到 16。假如只挑这一组数据，错误的缓存策略也能蒙混过关。换成 2 和 3，两个方向分别得到 8 和 9。</p>
+<h3>真实补丁改了哪两处？</h3>
+<ol><li>在运算枚举里注册 <code>POW</code>，用 <code>Math.pow</code> 计算结果。</li><li>把 <code>POW</code> 加到 <code>preserveFieldOrderInCacheKey</code> 的保序分支，和减法、除法放在一起。</li></ol>
+<p>这里有个容易误读的细节。<a href="https://github.com/apache/druid/blob/51dfde02840017092486fb75be2b16566aff6a19/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java">修复前的 switch</a> 遇到未知运算会抛异常。只注册枚举、漏掉缓存分支，构造缓存键时就可能报错。实验里“忽略顺序”演示的是另一种假设，开发者误把幂运算放进了加法所在的分支。</p>
+<aside><strong>评分器实际检查什么？</strong> 这道题在<a href="#s2">数据集</a>里列出 1 项目标测试 <code>testPow</code> 和 2 项回归测试 <code>testDiv</code>、<code>testQuotient</code>。新增断言检查了 4 的平方根和多种底数的零次幂，未直接断言交换参数后的缓存键。上面的实验用于说明缓存顺序。</aside>
+</section>
+<section><div class="tag">02　/　和 PRO 真题对照</div><h2>两道题都跟顺序有关，Agent 要追到哪一步？</h2>
+<p>回到 <a href="https://github.com/jiahe7ay/Learn2LLM/tree/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Pro">Pro 篇的 NodeBB 论坛</a>。用户要先看最久没人回复的帖子。拿到最新的两条再倒序，最旧的帖子早就被分页排除了。</p>
+<div class="box"><h3>换一道题，看需要跟踪哪些代码</h3>
+<div class="tabs" id="task"><button>Multilingual · Druid</button><button>Pro · NodeBB</button></div>
+<div aria-live="polite"><code id="entry"></code><ol id="steps"></ol><p id="probe"></p></div></div>
+<p>这两道题都只改了一个业务源码文件。Druid 还改了文档。单看文件数，很难看出 Agent 要理解多少个调用环节。看整套题的参考补丁，差别更明显。</p>
+<div class="box"><h3>参考补丁的改动行数中位数</h3>
+<div class="row">Multilingual <b>10 行</b></div><div class="track"><i style="width:18.18%"></i></div>
+<div class="row">Pro 初版公开集 <b>55 行</b></div><div class="track teal"><i style="width:100%"></i></div>
+<small>来源为 <a href="#s1">Multilingual 发布报告的 Limitations</a> 和 <a href="#s3">Scale 初版公开集分布图</a>。两边都取中位数。55 行来自初版 731 题，不能当作 V2 的统计值。</small></div>
+<p>更长的补丁可能意味着要同时协调更多地方，但不能据此说 Pro 难了 5.5 倍。机械替换也能产生很长的 diff，Druid 这样的小改动却可能漏掉影响缓存的约束。</p>
+</section>
+<section id="repo"><div class="tag">03　/　选题分布</div><h2>同样跑一轮，能接触多少种项目？</h2>
+<p>Multilingual 在各语言里寻找有足够 Issue 的热门项目，检查构建和测试能否在本地跑通，再筛选描述明确、测试能区分修复前后的任务。团队还会手动验证参考补丁。Pro 则在较少的公开仓库里收集更多任务，补充具体的验收要求。</p>
+<div class="box"><h3>按仓库查看题量</h3><div class="tabs" id="dataset"><button>Multilingual</button><button>Pro V2 公开集</button></div>
+<div id="scale" aria-live="polite"></div><div class="bars" id="bars" tabindex="0" aria-label="各仓库题量，可滚动"></div><small>按题数降序排列，向下滚动查看其余仓库。两版共用同一刻度，满宽为 82 道题。</small></div>
+<p>在 Multilingual 里，题量最多的两个仓库各有 17 题。Pro V2 的 Ansible 和 Open Library 各有 82 题。一个系统如果刚好擅长某个项目的构建流程，在两张卷子上受益的幅度就会不同。</p>
+<details id="count"><summary>为什么这里写 41 个仓库，官方简介却写 42 个？</summary><p>发布页摘要和正文写 42。附录 A 的仓库表可逐行数出 41 个，合计 300 题。我又从<a href="#s5">官方一次完整评测记录</a>提取每个题号的仓库前缀，得到 41 个，各仓库题量和附录逐项一致。图表采用可复算的明细，未推测差异原因。Pro V2 则按官方 <a href="#s4">tasks 目录</a>下的 642 个任务名分组。</p></details>
+</section>
+<section id="rate"><div class="tag">04　/　读懂语言分数</div>
+<h2>9 种编程语言，为什么只列 7 组成绩？</h2>
+<p>官方把 C 与 C++ 合并统计，也把 JavaScript 与 TypeScript 合并统计。这样每组有 42 到 44 道题。发布时的 SWE-agent 搭配 Claude 3.7 Sonnet，在每题 2.50 美元预算下解决了 128 道，解决率为 <strong>42.67%</strong>。报告摘要四舍五入写成了 43%。<a class="ref" href="#s1">[1]</a></p>
+<div class="box"><h3>点击语言组，展开仓库成绩</h3>
+<div id="rates" class="rates"></div>
+<div id="detail" aria-live="polite"></div>
+<small>基于 2025 年 5 月发布报告附录 B 的历史结果。横条满宽代表 100%。按每组解出的总题数除以总题数，所有语言组都使用同一次评测。</small></div>
+<p>Rust 组的 Nushell 是 5 道全对，Ruff 只解出 7 道里的 2 道。两者都是 Rust 项目，却有不同的代码结构、任务和测试。再看 C/C++，nlohmann/json 的 100% 只来自一道题。</p>
+<p>因此，这次评测能告诉我们这个 Agent 在这批 Rust 题上表现更好。要单独量出语言本身的影响，还得控制项目和任务难度。把这里的 43% 与另一套模型、另一种预算下的 Pro 成绩相减，也得不到可信的难度差。</p>
+</section>
+<section id="choose"><div class="tag">05　/　CODING AGENTIC RL</div>
+<h2>改了 Agent，先跑哪一套？</h2>
+<div class="box"><h3>选一项你刚做的改动</h3><div class="tabs" id="choice"><button>适配构建工具</button><button>优化长任务规划</button><button>改进 Go 检索</button></div>
+<div aria-live="polite"><strong id="pick"></strong><p id="advice" style="margin:8px 0"></p></div></div>
+<p>拿 Druid 举例，测试日志里如果连 <code>testPow</code> 都没启动，先看 Java 环境和 Maven 命令。如果测试执行了但算错了，再检查运算逻辑。如果测试全过，交换参数之后却读到错误缓存，就应补查测试覆盖。三个阶段各自需要不同的改进。</p>
+<aside>我会保留官方的 0/1 奖励，同时记录构建是否成功、目标测试是否执行、回归测试是否通过，再看每类失败落在哪些仓库。这样才知道下一轮值得改的是工具配置、代码搜索，还是对多个行为约束的跟踪。</aside>
+</section>
+</article></main>
+<footer class="links"><h3>原始材料与复现入口</h3>
+<a id="s1" href="https://www.swebench.com/multilingual.html">[1] SWE-bench Multilingual · 官方报告、构建流程与附录 A/B ↗</a>
+<a id="s2" href="https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual">[2] Multilingual 数据集 · 搜索 apache__druid-13704 ↗</a>
+<a href="https://github.com/apache/druid/pull/13704/files">Apache Druid · PR #13704 的实现与测试 ↗</a>
+<a id="s3" href="https://labs.scale.com/leaderboard/swe_bench_pro_public_v2">[3] Scale AI · Pro 选题、初版分布与 V2 更新 ↗</a>
+<a href="https://proceedings.mlr.press/v306/deng26f.html">SWE-Bench Pro · ICML 2026 论文 ↗</a>
+<a id="s4" href="https://github.com/scaleapi/SWE-bench_Pro-os/tree/main/v2/tasks">[4] Pro V2 · 公开任务目录 ↗</a>
+<a href="https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md">Pro V2 · 固定评测协议与独立复评 ↗</a>
+<a href="https://github.com/scaleapi/SWE-bench_Pro-os/tree/main/v2/tasks/instance_NodeBB__NodeBB-05f2236193f407cf8e2072757fbd6bb170bc13f0-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e">NodeBB · 排序题的任务说明、补丁和测试 ↗</a>
+<a id="s5" href="https://github.com/SWE-bench/experiments/blob/main/evaluation/multilingual/20260213_mini-v2.0.0a0_claude-4-5-haiku/per_instance_details.json">[5] 官方实验仓库 · 300 条逐题记录，仅用于核对仓库与题量 ↗</a>
+<a href="https://github.com/jiahe7ay/Learn2LLM/tree/main/coding%20agentic%20RL/benchmark/swe-bench/SWE-bench%20Lite">← 上一篇　SWE-bench Lite · 300 道题里，有多少也在 Verified？</a>
+</footer>
+<script>
+const m=[["micropython/micropython","C",0,5],["babel/babel","JS/TS",0,5],["faker-ruby/faker","Ruby",0,2],["caddyserver/caddy","Go",2,12],["briannesbitt/carbon","PHP",2,8],["facebook/docusaurus","JS/TS",1,4],["jqlang/jq","C",2,7],["valkey-io/valkey","C",1,3],["fmtlib/fmt","C++",3,8],["gohugoio/hugo","Go",2,5],["astral-sh/ruff","Rust",2,5],["preactjs/preact","JS/TS",5,12],["rubocop/rubocop","Ruby",5,11],["apache/lucene","Java",3,6],["prometheus/prometheus","Go",3,5],["gin-gonic/gin","Go",3,5],["uutils/coreutils","Rust",2,3],["jekyll/jekyll","Ruby",2,3],["projectlombok/lombok","Java",7,10],["redis/redis","C",5,7],["phpoffice/phpspreadsheet","PHP",5,5],["fluent/fluentd","Ruby",6,6],["immutable-js/immutable-js","JS/TS",1,1],["jordansissel/fpm","Ruby",1,1],["php-cs-fixer/php-cs-fixer","PHP",5,5],["axios/axios","JS/TS",3,3],["burntsushi/ripgrep","Rust",1,1],["tokio-rs/tokio","Rust",5,4],["tokio-rs/axum","Rust",4,3],["vuejs/core","JS/TS",3,2],["hashicorp/terraform","Go",3,2],["mrdoob/three.js","JS/TS",2,1],["google/gson","Java",6,3],["laravel/framework","PHP",9,4],["fastlane/fastlane","Ruby",5,2],["sharkdp/bat","Rust",6,2],["apache/druid","Java",4,1],["nushell/nushell","Rust",5,0],["nlohmann/json","C++",1,0],["javaparser/javaparser","Java",2,0],["reactivex/rxjava","Java",1,0]],p={"NodeBB/NodeBB":38,"ansible/ansible":82,"element-hq/element-web":52,"flipt-io/flipt":78,"future-architect/vuls":58,"gravitational/teleport":68,"internetarchive/openlibrary":82,"navidrome/navidrome":52,"protonmail/webclients":55,"qutebrowser/qutebrowser":73,"tutao/tutanota":4};
+const el=id=>document.getElementById(id);
+function tabs(id,fn,start=0){
+ const buttons=[...el(id).querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(i)});
+ buttons[start].click()
+}
+let op=1,pair=0,policy=0;
+function run(){
+ const [x,y]=[[2,3],[2,4],[3,4]][pair],fn=op?'pow':'add',calc=(a,b)=>op?a**b:a+b;
+ for(let [id,l,r] of [['a',x,y],['b',y,x]]){
+ el(id).textContent=l+(op?' ^ ':' + ')+r+' = '+calc(l,r);
+ el('k'+id).textContent=fn+'('+ (policy?[l,r]:[x,y]).join(', ')+')'
+ }
+ const risk=op&&!policy,wrong=risk&&calc(x,y)!==calc(y,x);
+ el('verdict').textContent=wrong?'× 键相同，第二次会误读 '+calc(x,y):risk?'这组数恰好相等，仍有风险':op?'✓ 两个方向各用一个键':policy?'结果正确，但重复存储':'✓ 加法可以共用缓存';
+ el('verdict').className=risk?'bad':'ok';
+ el('why').textContent=wrong?'第一次已经缓存了 '+calc(x,y)+'。第二次正确值是 '+calc(y,x)+'，却命中了第一次的键。试着保留顺序。':risk?'两个方向都得到 16。换成 2 和 3，错误就会显现。':op?'幂运算通常不能交换底数和指数。两个键分开后，就不会误用另一个结果。':'这里的整数加法交换参数后结果相同。忽略顺序可以复用第一次计算。'
+}
+tabs('op',i=>{op=i;run()},1);tabs('pair',i=>{pair=i;run()});tabs('policy',i=>{policy=i;run()});
+tabs('task',i=>{
+ el('entry').textContent=i?'src/topics/sorted.js':'ArithmeticPostAggregator.java';
+ el('steps').innerHTML=(i?['找到全站、标签和分类三条查询路径。','在取候选主题时就按最后回复时间升序读取。','继续处理置顶、分页和其他排序方式。']:['识别请求里的 pow，定位运算枚举。','调用 Math.pow，并处理零次幂等边界。','追踪缓存键的构造，保留参数顺序。']).map(x=>'<li>'+x+'</li>').join('');
+ el('probe').textContent=i?'补充检查可以这样做。四个主题只取两条，三个入口都要返回最早的两条。':'补充检查可以这样做。用相同字段交换参数，确认两个方向的缓存键不同。'
+});
+tabs('dataset',i=>{
+ let rows=(i?Object.entries(p):m.map(([r,l,a,b])=>[r,a+b])).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),n=rows.reduce((s,r)=>s+r[1],0);
+ el('scale').textContent=n+' 题 · '+rows.length+' 个仓库 · 平均每仓库 '+(n/rows.length).toFixed(1)+' 题';
+ el('bars').innerHTML=rows.map(([r,n])=>'<div class="item"><div class="row"><span>'+r+'</span><b>'+n+' 题</b></div><div class="track '+(i?'teal':'')+'"><i style="width:'+n/82*100+'%"></i></div></div>').join('');el('bars').scrollTop=0
+});
+const langs=['C/C++','Go','JS/TS','Ruby','PHP','Java','Rust'];
+const groups=langs.map(l=>m.filter(x=>l==='C/C++'?['C','C++'].includes(x[1]):x[1]===l));
+el('rates').innerHTML=groups.map((rs,i)=>{
+ const n=rs.reduce((s,r)=>s+r[2]+r[3],0),a=rs.reduce((s,r)=>s+r[2],0),pc=(100*a/n).toFixed(1);
+ return '<button><span>'+langs[i]+'</span><span class="track"><i style="width:'+pc+'%"></i></span><span>'+a+'/'+n+'　'+pc+'%</span></button>'
+}).join('');
+tabs('rates',i=>{
+ el('detail').innerHTML='<b>'+langs[i]+' · '+groups[i].length+' 个仓库</b>'+groups[i].map(([r,l,a,b])=>'<div class="row"><code>'+r+'</code><small>'+a+' / '+(a+b)+'</small></div>').join('')
+},6);
+tabs('choice',i=>{
+ el('pick').textContent=['先跑 Multilingual','先跑 Pro V2','两版都跑，分开报告'][i];
+ el('advice').textContent=['先按语言分组，记录测试启动率和解决率。重点排查构建失败、找错模块和没有运行目标测试的任务。','固定模型和工具预算，按照 V2 协议每题限时 50 分钟，答题阶段只允许连接模型端点。用干净环境复评提交的 diff，检查遗漏的入口和回归失败。','先看 Multilingual 的 42 道 Go 题，再单独看 Pro 的 Go 任务。两版用的仓库不同，分别在相同题号上比较检索改动前后，避免把项目差异算成检索收益。'][i]
+});
+</script></html>
